@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jai Tummalacherla — UTD Finance & Economics Curriculum</title>
+<style>
+/* ── UTD PALETTE ─────────────────────────────────── */
+:root {
+  --utd-orange:  #C75B12;
+  --utd-orange2: #e06820;
+  --utd-green:   #154734;
+  --utd-green2:  #1e6648;
+  --utd-green3:  #2d8c5e;
+
+  /* white-background page colors */
+  --bg:          #f4f6f8;
+  --card:        #ffffff;
+  --border:      #dde3ea;
+  --border2:     #e8ecf0;
+  --text:        #1a1e23;
+  --text2:       #374151;
+  --muted:       #6b7280;
+  --muted2:      #9ca3af;
+
+  /* tag backgrounds */
+  --tag-orange:  #fff3ec;
+  --tag-green:   #edf7f2;
+  --tag-blue:    #eff6ff;
+  --tag-purple:  #f5f0ff;
+  --tag-gray:    #f3f4f6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.6; }
+
+/* ── HEADER (stays green) ────────────────────────── */
+.site-header {
+  background: linear-gradient(135deg, var(--utd-green) 0%, #0d3323 100%);
+  border-bottom: 3px solid var(--utd-orange);
+}
+.header-inner { max-width: 1440px; margin: 0 auto; padding: 24px 32px 18px; }
+.header-top { display: flex; align-items: center; gap: 16px; }
+.utd-logo { background: var(--utd-orange); color: #fff; font-weight: 900; font-size: 13px; padding: 5px 11px; border-radius: 5px; letter-spacing: 1px; white-space: nowrap; }
+.site-header h1 { font-size: 23px; font-weight: 700; color: #fff; }
+.site-header h1 span { color: #ffa05a; }
+.site-header .subtitle { color: #a8d4b6; font-size: 13px; margin-top: 4px; }
+.header-meta { display: flex; gap: 9px; margin-top: 13px; flex-wrap: wrap; }
+.meta-badge { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 20px; padding: 3px 13px; font-size: 12px; color: #d8f0e4; }
+
+/* ── TAB BAR (stays green) ───────────────────────── */
+.tab-bar { background: var(--utd-green2); border-bottom: 2px solid var(--utd-orange); overflow-x: auto; }
+.tab-bar::-webkit-scrollbar { height: 3px; } .tab-bar::-webkit-scrollbar-thumb { background: var(--utd-orange); }
+.tab-inner { max-width: 1440px; margin: 0 auto; display: flex; padding: 0 12px; gap: 2px; }
+.tab { padding: 12px 16px; cursor: pointer; color: #a8d4b6; font-size: 13px; font-weight: 500; white-space: nowrap; border-bottom: 3px solid transparent; transition: all .2s; }
+.tab:hover { color: #fff; }
+.tab.active { color: #fff; border-bottom-color: var(--utd-orange); }
+
+/* ── CONTENT ─────────────────────────────────────── */
+.content { padding: 26px 32px; max-width: 1440px; margin: 0 auto; }
+.tab-panel { display: none; } .tab-panel.active { display: block; }
+
+/* ── GOAL BANNER ─────────────────────────────────── */
+.goal-banner { background: var(--tag-orange); border-left: 4px solid var(--utd-orange); border-radius: 6px; padding: 11px 16px; margin-bottom: 18px; color: #7a3008; font-size: 13px; font-weight: 600; }
+.goal-banner span { color: var(--muted); font-weight: 400; }
+
+/* ── SECTION TITLES ──────────────────────────────── */
+.section-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.section-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+/* ── FILTER BAR ──────────────────────────────────── */
+.filter-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 18px; }
+.filter-btn { background: #fff; border: 1px solid var(--border); color: var(--muted); border-radius: 20px; padding: 5px 14px; font-size: 12px; cursor: pointer; transition: all .2s; }
+.filter-btn:hover { border-color: var(--utd-orange); color: var(--utd-orange); }
+.filter-btn.active { background: var(--utd-orange); color: #fff; border-color: var(--utd-orange); font-weight: 600; }
+
+/* ══════════════════════════════════════════════════
+   CURRICULUM
+══════════════════════════════════════════════════ */
+.sem-grid { display: grid; gap: 16px; }
+.sem-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.sem-card.hidden { display: none; }
+.sem-header { background: linear-gradient(90deg, var(--utd-green), var(--utd-green2)); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,.15); }
+.sem-header h3 { font-size: 14px; font-weight: 700; color: #fff; }
+.sem-header .sem-meta { font-size: 12px; color: #a8d4b6; display: flex; gap: 16px; align-items: center; }
+.sem-toggle { color: #ffa05a; font-size: 14px; transition: transform .2s; margin-left: 10px; }
+.sem-card.collapsed .sem-toggle { transform: rotate(-90deg); }
+.sem-card.collapsed .sem-body { display: none; }
+
+table { width: 100%; border-collapse: collapse; }
+thead th { background: #f8fafc; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .7px; padding: 9px 13px; text-align: left; border-bottom: 1px solid var(--border2); }
+tbody tr { border-bottom: 1px solid var(--border2); transition: background .12s; }
+tbody tr:hover { background: #f9f5f2; }
+tbody td { padding: 10px 13px; vertical-align: top; }
+.course-no a { color: var(--utd-orange); font-weight: 700; text-decoration: none; font-family: monospace; font-size: 13px; }
+.course-no a:hover { text-decoration: underline; }
+.course-no span { color: var(--muted); font-family: monospace; font-size: 13px; }
+.course-name { color: var(--text); font-weight: 500; }
+.credits-badge { background: var(--tag-orange); color: var(--utd-orange); border-radius: 12px; padding: 2px 10px; font-size: 12px; font-weight: 700; display: inline-block; border: 1px solid #f4c4a0; }
+.cat-tag { border-radius: 10px; padding: 2px 9px; font-size: 11px; font-weight: 600; display: inline-block; white-space: nowrap; }
+.cat-fin   { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.cat-acct  { background: #f5f0ff; color: #5b21b6; border: 1px solid #c4b5fd; }
+.cat-econ  { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+.cat-core  { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+.cat-univ  { background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db; }
+.cat-exp   { background: var(--tag-orange); color: var(--utd-orange); border: 1px solid #f4c4a0; }
+.stars { color: var(--utd-orange); font-size: 12px; white-space: nowrap; }
+.prereq { color: var(--muted); font-size: 11px; font-family: monospace; }
+.why { color: var(--text2); font-size: 12px; max-width: 280px; }
+.alt { color: var(--muted); font-size: 11px; max-width: 190px; }
+
+.credits-bar { padding: 10px 18px; background: #f8fafc; border-top: 1px solid var(--border2); display: flex; align-items: center; gap: 14px; }
+.credits-bar .label { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.bar-track { flex: 1; height: 7px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--utd-orange), var(--utd-orange2)); border-radius: 4px; }
+.bar-val { font-size: 12px; color: var(--utd-orange); font-weight: 700; white-space: nowrap; }
+
+/* ══════════════════════════════════════════════════
+   CLUBS & LABS
+══════════════════════════════════════════════════ */
+.activity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 13px; }
+.activity-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px; transition: border-color .2s, box-shadow .2s; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.activity-card:hover { border-color: var(--utd-orange); box-shadow: 0 3px 10px rgba(199,91,18,.1); }
+.act-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 7px; }
+.act-title { font-weight: 700; color: var(--text); font-size: 13px; line-height: 1.3; flex: 1; }
+.act-type-badge { font-size: 11px; border-radius: 10px; padding: 2px 9px; font-weight: 600; white-space: nowrap; margin-left: 8px; }
+.type-Club          { background: var(--tag-blue);   color: #1d4ed8; border: 1px solid #bfdbfe; }
+.type-Lab           { background: #ecfdf5;            color: #065f46; border: 1px solid #a7f3d0; }
+.type-Networking    { background: #f5f0ff;            color: #5b21b6; border: 1px solid #c4b5fd; }
+.type-Certification { background: var(--tag-orange);  color: var(--utd-orange); border: 1px solid #f4c4a0; }
+.type-CareerDevelopment { background: #fefce8;        color: #854d0e; border: 1px solid #fde68a; }
+.act-sem { font-size: 11px; color: var(--utd-orange); font-weight: 700; margin-bottom: 4px; }
+.act-org a { color: var(--utd-green2); text-decoration: none; font-weight: 600; font-size: 13px; }
+.act-org a:hover { text-decoration: underline; color: var(--utd-orange); }
+.act-time { font-size: 12px; color: var(--muted); margin: 4px 0; }
+.act-impact { font-size: 12px; color: var(--text2); margin-top: 8px; border-top: 1px solid var(--border2); padding-top: 8px; }
+.act-context { font-size: 11px; color: var(--muted); margin-top: 5px; font-style: italic; }
+
+/* ══════════════════════════════════════════════════
+   PROJECTS
+══════════════════════════════════════════════════ */
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 13px; }
+.proj-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.proj-sem { font-size: 11px; color: var(--utd-orange); font-weight: 700; margin-bottom: 4px; }
+.proj-type { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.proj-platform a { color: var(--utd-green2); text-decoration: none; font-size: 13px; font-weight: 600; }
+.proj-platform a:hover { text-decoration: underline; color: var(--utd-orange); }
+.proj-time { font-size: 12px; color: var(--muted); margin: 4px 0; }
+.proj-impact { font-size: 12px; color: var(--text2); border-top: 1px solid var(--border2); padding-top: 8px; margin-top: 8px; }
+
+/* ══════════════════════════════════════════════════
+   COMPETITIONS
+══════════════════════════════════════════════════ */
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 13px; }
+.comp-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.comp-rank-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.rank-badge { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.rank-1 { background: var(--utd-orange); color: #fff; }
+.rank-2 { background: #9ca3af; color: #fff; }
+.rank-3 { background: #cd7f32; color: #fff; }
+.rank-other { background: var(--tag-gray); color: var(--muted); border: 1px solid var(--border); }
+.priority-must { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; border-radius: 10px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+.priority-rec  { background: var(--tag-blue); color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 10px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+.priority-opt  { background: var(--tag-orange); color: var(--utd-orange); border: 1px solid #f4c4a0; border-radius: 10px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+.comp-name { font-weight: 700; color: var(--text); font-size: 14px; margin-bottom: 6px; }
+.comp-meta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.comp-meta span { font-size: 11px; color: var(--muted); }
+.comp-impact { font-size: 12px; color: var(--text2); }
+
+/* ══════════════════════════════════════════════════
+   CAREER TRACKS
+══════════════════════════════════════════════════ */
+.track-grid { display: grid; gap: 12px; }
+.track-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.track-header { padding: 14px 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background .15s; }
+.track-header:hover { background: #fdf8f5; }
+.track-num { font-size: 26px; color: var(--utd-orange); font-weight: 900; margin-right: 14px; line-height: 1; flex-shrink: 0; }
+.track-title { font-size: 15px; font-weight: 700; color: var(--text); }
+.track-subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.track-comp { font-size: 13px; color: var(--utd-green2); font-weight: 700; flex-shrink: 0; text-align: right; }
+.track-expand-hint { font-size: 11px; color: var(--muted2); margin-top: 3px; }
+.track-body { padding: 16px 18px 18px; border-top: 1px solid var(--border2); display: none; }
+.track-card.open .track-body { display: block; }
+.track-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+.track-sec h4 { font-size: 11px; color: var(--utd-orange); text-transform: uppercase; letter-spacing: .7px; margin-bottom: 5px; font-weight: 700; }
+.track-sec p { font-size: 13px; color: var(--text2); }
+.track-sec.span2 { grid-column: span 2; }
+
+/* ══════════════════════════════════════════════════
+   COMPANIES
+══════════════════════════════════════════════════ */
+.co-track-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 18px; }
+.co-track-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 6px 13px; font-size: 12px; cursor: pointer; transition: all .2s; }
+.co-track-btn:hover { border-color: var(--utd-orange); color: var(--utd-orange); }
+.co-track-btn.active { background: var(--utd-green); color: #fff; font-weight: 700; border-color: var(--utd-green); }
+.co-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.co-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; transition: border-color .15s, box-shadow .15s; }
+.co-card:hover { border-color: var(--utd-orange); box-shadow: 0 2px 8px rgba(199,91,18,.1); }
+.co-name a { color: var(--utd-green); text-decoration: none; font-weight: 700; font-size: 14px; }
+.co-name a:hover { color: var(--utd-orange); text-decoration: underline; }
+.co-detail { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+/* ══════════════════════════════════════════════════
+   BOOKS
+══════════════════════════════════════════════════ */
+.book-section { margin-bottom: 24px; }
+.book-section h3 { font-size: 14px; color: var(--utd-green); font-weight: 700; margin-bottom: 10px; border-bottom: 2px solid var(--border2); padding-bottom: 7px; }
+.book-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; margin-bottom: 7px; }
+.book-title { font-weight: 600; color: var(--text); font-size: 13px; }
+.book-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+/* ══════════════════════════════════════════════════
+   WEALTH
+══════════════════════════════════════════════════ */
+.wealth-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 13px; margin-bottom: 16px; }
+.wealth-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.wealth-card h3 { font-size: 14px; color: var(--utd-green); font-weight: 700; margin-bottom: 7px; }
+.wealth-card p { font-size: 13px; color: var(--text2); }
+.alloc-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.alloc-label { font-size: 12px; color: var(--muted); width: 140px; }
+.alloc-track { flex: 1; height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden; }
+.alloc-fill { height: 100%; border-radius: 5px; }
+.alloc-pct { font-size: 12px; color: var(--text); font-weight: 700; width: 36px; text-align: right; }
+
+/* ══════════════════════════════════════════════════
+   RANKINGS
+══════════════════════════════════════════════════ */
+.ranking-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.rank-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.rank-dim { font-size: 13px; color: var(--text2); margin-bottom: 8px; font-weight: 600; }
+.rank-score { font-size: 30px; font-weight: 800; color: var(--utd-orange); }
+.rank-score span { font-size: 14px; color: var(--muted); }
+.score-bar { height: 7px; background: #e5e7eb; border-radius: 4px; margin-top: 8px; overflow: hidden; }
+.score-fill { height: 100%; background: linear-gradient(90deg, var(--utd-orange), var(--utd-orange2)); border-radius: 4px; }
+
+/* ══════════════════════════════════════════════════
+   READ ME
+══════════════════════════════════════════════════ */
+.reademe-hero { background: linear-gradient(135deg,#f0f7f3,#e8f4ec); border-left: 4px solid var(--utd-green); border-radius: 10px; padding: 26px 30px; margin-bottom: 22px; }
+.reademe-hero h2 { font-size: 21px; font-weight: 800; color: var(--utd-green); margin-bottom: 4px; }
+.reademe-hero .tagline { font-size: 13px; color: var(--utd-orange); font-weight: 700; margin-bottom: 0; }
+.reademe-body { font-size: 14px; color: var(--text2); line-height: 1.85; max-width: 860px; }
+.reademe-body p { margin-bottom: 15px; }
+.reademe-body strong { color: var(--text); }
+.reademe-body em { color: var(--utd-green2); font-style: italic; }
+.toolkit-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; margin: 20px 0; }
+.toolkit-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.tk-num { font-size: 30px; font-weight: 900; color: var(--utd-orange); line-height: 1; }
+.tk-title { font-size: 13px; font-weight: 700; color: var(--utd-green); margin: 5px 0 4px; }
+.tk-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.reademe-closing { background: var(--tag-orange); border-radius: 10px; padding: 18px 22px; margin-top: 20px; border: 1px solid #f4c4a0; }
+.reademe-closing p { margin-bottom: 8px; font-size: 14px; color: var(--text2); }
+.reademe-closing p:last-child { margin-bottom: 0; font-weight: 700; color: var(--utd-orange); font-size: 15px; }
+
+/* ══════════════════════════════════════════════════
+   REFER ME
+══════════════════════════════════════════════════ */
+.refer-section-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+.rsec-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 8px 18px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
+.rsec-btn:hover { border-color: var(--utd-orange); color: var(--utd-orange); }
+.rsec-btn.active { background: var(--utd-green); color: #fff; border-color: var(--utd-green); }
+.rsec-panel { display: none; } .rsec-panel.active { display: block; }
+
+/* progression cards */
+.prog-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 18px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.prog-head { background: linear-gradient(90deg,var(--utd-green),var(--utd-green2)); padding: 13px 18px; }
+.prog-head h3 { font-size: 14px; font-weight: 800; color: #fff; }
+.prog-head .prog-story { font-size: 12px; color: #a8d4b6; margin-top: 3px; font-style: italic; }
+.prog-year { display: grid; grid-template-columns: 170px 1fr; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--border2); align-items: start; }
+.prog-year:last-child { border-bottom: none; }
+.prog-yr-label { font-size: 12px; font-weight: 700; color: var(--utd-orange); background: var(--tag-orange); border-radius: 4px; padding: 3px 9px; display: inline-block; white-space: nowrap; }
+.prog-yr-text { font-size: 13px; color: var(--text2); line-height: 1.65; }
+.prog-yr-text strong { color: var(--text); }
+
+/* dictionary */
+.dict-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(330px,1fr)); gap: 13px; }
+.dict-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.dict-head { background: linear-gradient(90deg,var(--utd-green),var(--utd-green2)); padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+.dict-num-badge { background: rgba(255,255,255,.2); border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; flex-shrink: 0; }
+.dict-name { font-size: 13px; font-weight: 700; color: #fff; }
+.dict-body { padding: 13px 16px; }
+.dict-field { margin-bottom: 9px; }
+.dict-field:last-child { margin-bottom: 0; }
+.dict-label { font-size: 10px; text-transform: uppercase; letter-spacing: .7px; color: var(--utd-orange); font-weight: 700; margin-bottom: 2px; }
+.dict-text { font-size: 12px; color: var(--text2); line-height: 1.55; }
+
+/* tracks (refer me section 3) */
+.rtrack-grid { display: grid; gap: 12px; }
+.rtrack-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.rtrack-head { background: linear-gradient(90deg,var(--utd-green),var(--utd-green2)); padding: 13px 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.rtrack-head:hover { opacity: .9; }
+.rtrack-title { font-size: 14px; font-weight: 800; color: #fff; }
+.rtrack-hint { font-size: 12px; color: #a8d4b6; }
+.rtrack-body { padding: 16px 18px; display: none; }
+.rtrack-card.open .rtrack-body { display: block; }
+.rtrack-sec { margin-bottom: 14px; }
+.rtrack-sec:last-child { margin-bottom: 0; }
+.rtrack-sec h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .7px; color: var(--utd-orange); font-weight: 700; margin-bottom: 5px; }
+.rtrack-sec p { font-size: 13px; color: var(--text2); line-height: 1.65; }
+.rtrack-ul { list-style: none; padding: 0; }
+.rtrack-ul li { font-size: 13px; color: var(--text2); padding: 5px 0 5px 18px; position: relative; border-bottom: 1px solid var(--border2); line-height: 1.55; }
+.rtrack-ul li:last-child { border-bottom: none; }
+.rtrack-ul li::before { content: '▸'; position: absolute; left: 0; color: var(--utd-orange); }
+.rtrack-ul li strong { color: var(--text); }
+
+/* ══════════════════════════════════════════════════
+   SUMMER 2026
+══════════════════════════════════════════════════ */
+.summer-intro { background: linear-gradient(135deg,#f0f7f3,#e8f4ec); border-left: 4px solid var(--utd-green); border-radius: 10px; padding: 16px 20px; margin-bottom: 22px; font-size: 13px; color: var(--text2); }
+.summer-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(310px,1fr)); gap: 14px; margin-bottom: 22px; }
+.summer-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.summer-top { padding: 13px 16px; border-bottom: 1px solid var(--border2); display: flex; align-items: flex-start; gap: 12px; }
+.summer-num { font-size: 24px; font-weight: 900; color: var(--utd-orange); flex-shrink: 0; line-height: 1.1; }
+.summer-info { flex: 1; }
+.summer-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.summer-source { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.verdict-keep { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; border-radius: 10px; padding: 2px 10px; font-size: 11px; font-weight: 700; margin-top: 5px; display: inline-block; }
+.verdict-drop { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 10px; padding: 2px 10px; font-size: 11px; font-weight: 700; margin-top: 5px; display: inline-block; }
+.summer-why { padding: 11px 16px; font-size: 12px; color: var(--text2); line-height: 1.65; }
+.replacement-box { background: var(--tag-orange); border: 1px solid #f4c4a0; border-radius: 10px; padding: 16px 20px; margin-bottom: 22px; }
+.replacement-box h3 { font-size: 14px; font-weight: 700; color: var(--utd-orange); margin-bottom: 8px; }
+.replacement-box p { font-size: 13px; color: var(--text2); line-height: 1.65; }
+.sprint-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sprint-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.sprint-card h3 { font-size: 13px; font-weight: 700; color: var(--utd-green); margin-bottom: 10px; }
+.sprint-lbl { font-size: 11px; color: var(--utd-orange); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 3px; margin-top: 10px; }
+.sprint-lbl:first-of-type { margin-top: 0; }
+.sprint-card p { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .content { padding: 14px; }
+  .track-g2 { grid-template-columns: 1fr; }
+  .track-sec.span2 { grid-column: span 1; }
+  .site-header { padding: 16px 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER (green) ════════════════════════════ -->
+<div class="site-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <span class="utd-logo">UT DALLAS</span>
+      <div>
+        <h1>Jai <span>Tummalacherla</span></h1>
+        <div class="subtitle">BS Finance &amp; Economics · Accounting Minor · Jindal School of Business</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="meta-badge">🎓 8 Semesters · Class of 2030</span>
+      <span class="meta-badge">📚 132 Credits Total</span>
+      <span class="meta-badge">⭐ 15 AP Credits Banked</span>
+      <span class="meta-badge">🏦 Wall Street Pipeline</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB BAR (green) ══════════════════════════ -->
+<div class="tab-bar">
+<div class="tab-inner">
+  <div class="tab active"  onclick="showTab('readme',this)">✉️ Read Me</div>
+  <div class="tab"         onclick="showTab('referme',this)">📚 Refer Me</div>
+  <div class="tab"         onclick="showTab('summer',this)">☀️ Summer 2026</div>
+  <div class="tab"         onclick="showTab('curriculum',this)">📋 Curriculum</div>
+  <div class="tab"         onclick="showTab('clubs',this)">🏛️ Clubs &amp; Labs</div>
+  <div class="tab"         onclick="showTab('projects',this)">🔬 Projects</div>
+  <div class="tab"         onclick="showTab('competitions',this)">🏆 Competitions</div>
+  <div class="tab"         onclick="showTab('careers',this)">🚀 Career Tracks</div>
+  <div class="tab"         onclick="showTab('companies',this)">🏢 Target Companies</div>
+  <div class="tab"         onclick="showTab('books',this)">📖 Reading List</div>
+  <div class="tab"         onclick="showTab('wealth',this)">💎 Personal Wealth</div>
+  <div class="tab"         onclick="showTab('rankings',this)">📊 Rankings</div>
+</div>
+</div>
+
+<!-- ═══ CONTENT (white) ══════════════════════════ -->
+<div class="content">
+
+<!-- READ ME -->
+<div class="tab-panel active" id="panel-readme">
+  <div class="reademe-hero">
+    <h2>Hey Jai — Read This First.</h2>
+    <div class="tagline">A letter written specifically for you, before you step onto campus.</div>
+  </div>
+  <div class="reademe-body" id="readme-body"></div>
+</div>
+
+<!-- REFER ME -->
+<div class="tab-panel" id="panel-referme">
+  <div class="section-title">Refer Me — Your Context & Reference Guide</div>
+  <div class="section-sub">Three sections to help you understand the full picture. Start with Club Progression, then Finance Dictionary, then Career Tracks.</div>
+  <div class="refer-section-tabs">
+    <button class="rsec-btn active" onclick="showRsec('prog',this)">📘 Section 1 — Club Progression</button>
+    <button class="rsec-btn"        onclick="showRsec('dict',this)">📖 Section 2 — Finance Dictionary</button>
+    <button class="rsec-btn"        onclick="showRsec('tracks',this)">🚀 Section 3 — Career Tracks</button>
+  </div>
+  <div class="rsec-panel active" id="rsec-prog" ></div>
+  <div class="rsec-panel"        id="rsec-dict" ></div>
+  <div class="rsec-panel"        id="rsec-tracks"></div>
+</div>
+
+<!-- SUMMER 2026 -->
+<div class="tab-panel" id="panel-summer">
+  <div class="section-title">Summer 2026 — Pre-Campus Course Plan</div>
+  <div class="section-sub">A curated lineup of online courses to build your edge before Semester 1 begins.</div>
+  <div id="summer-body"></div>
+</div>
+
+<!-- CURRICULUM -->
+<div class="tab-panel" id="panel-curriculum">
+  <div class="goal-banner">🎯 Goal — <span>Develop a finance and analytical skill set that keeps multiple high-quality career options open</span></div>
+  <div class="section-sub">Filter by semester or view all. Click any course number to open its UTD catalog page. Click a semester header to collapse/expand.</div>
+  <div class="filter-bar" id="cur-filters"></div>
+  <div class="sem-grid" id="sem-grid"></div>
+</div>
+
+<!-- CLUBS -->
+<div class="tab-panel" id="panel-clubs">
+  <div class="section-title">Clubs, Labs &amp; Activities</div>
+  <div class="section-sub">All 38 extracurricular activities across 8 semesters. Click an organization name to visit their website.</div>
+  <div class="filter-bar" id="club-filters"></div>
+  <div class="activity-grid" id="clubs-grid"></div>
+</div>
+
+<!-- PROJECTS -->
+<div class="tab-panel" id="panel-projects">
+  <div class="section-title">Semester Projects &amp; Portfolio Builds</div>
+  <div class="section-sub">Hands-on deliverables that build a real interview portfolio over 4 years.</div>
+  <div class="proj-grid" id="proj-grid"></div>
+</div>
+
+<!-- COMPETITIONS -->
+<div class="tab-panel" id="panel-competitions">
+  <div class="section-title">Competitions &amp; Challenges</div>
+  <div class="section-sub">Ranked by recruiting impact. #1 = highest priority.</div>
+  <div class="comp-grid" id="comp-grid"></div>
+</div>
+
+<!-- CAREERS -->
+<div class="tab-panel" id="panel-careers">
+  <div class="section-title">Career Tracks &amp; Positioning</div>
+  <div class="section-sub">Click any track to expand full details, timelines, and compensation ranges.</div>
+  <div class="track-grid" id="track-grid"></div>
+</div>
+
+<!-- COMPANIES -->
+<div class="tab-panel" id="panel-companies">
+  <div class="section-title">Target Companies by Track</div>
+  <div class="section-sub">25 companies per track — DFW-heavy. Click a company name to search LinkedIn.</div>
+  <div class="co-track-tabs" id="co-track-tabs"></div>
+  <div class="co-list" id="co-list"></div>
+</div>
+
+<!-- BOOKS -->
+<div class="tab-panel" id="panel-books">
+  <div class="section-title">Reading List &amp; Financial Intelligence</div>
+  <div class="section-sub">Daily habits, newsletters, and books by year.</div>
+  <div id="books-content"></div>
+</div>
+
+<!-- WEALTH -->
+<div class="tab-panel" id="panel-wealth">
+  <div class="section-title">Personal Wealth Building System</div>
+  <div class="section-sub">Build systems that make wealth inevitable — automate every dollar.</div>
+  <div id="wealth-content"></div>
+</div>
+
+<!-- RANKINGS -->
+<div class="tab-panel" id="panel-rankings">
+  <div class="section-title">Curriculum Quality Rankings</div>
+  <div class="section-sub">10-point assessment across key dimensions.</div>
+  <div class="ranking-grid" id="ranking-grid"></div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+/* ── TAB SWITCHING ─────────────────────────────── */
+function showTab(name, el) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  el.classList.add('active');
+}
+
+/* ── UTD CATALOG LINK ──────────────────────────── */
+function utdLink(no) {
+  const m = (no||'').match(/^([A-Z]+)\s+(\d+)/);
+  if (!m) return null;
+  return `https://catalog.utdallas.edu/2024/undergraduate/courses/${m[1].toLowerCase()}/${m[1].toLowerCase()}${m[2]}`;
+}
+
+/* ═══════════════════════════════════════════════
+   CURRICULUM
+═══════════════════════════════════════════════ */
+const curriculum = [
+  {id:'sem1',sem:'Sem 1 — Fall 2026',courses:[
+    {no:'MATH 1325',name:'Applied Calculus I',cr:3,run:18,cat:'Core Math',pre:'None',why:'Quantitative baseline required for all JSOM business degrees.',stars:'★★',alt:'None (Mandatory)'},
+    {no:'BCOM 3300',name:'Business Communication',cr:3,run:21,cat:'JSOM Core',pre:'None',why:'Master presentation styles and professional communication early for networking.',stars:'★★★',alt:'None (Mandatory)'},
+    {no:'BLAW 2301',name:'Business and Public Law',cr:3,run:24,cat:'Major Prep',pre:'None',why:'Concept-heavy reading course — safely balances freshman fall load.',stars:'★★',alt:'None (Mandatory)'},
+    {no:'EPPS 1110',name:'Critical Issues in Social Sciences',cr:1,run:25,cat:'Econ Prep',pre:'None',why:'Required introductory workshop for the Economics track.',stars:'★',alt:'None (Mandatory)'},
+    {no:'BA 1105',name:'Professional Development',cr:1,run:26,cat:'JSOM Core',pre:'None',why:'First-semester framework targeting resume construction and interview prep.',stars:'★★★',alt:'None (Mandatory)'},
+    {no:'N/A',name:'Core Life & Physical Sci + Lab',cr:4,run:30,cat:'Univ. Core',pre:'None',why:'Standard 4-credit lab track to clear general university science requirements early.',stars:'★',alt:'None (Mandatory)'},
+  ]},
+  {id:'sem2',sem:'Sem 2 — Spring 2027',courses:[
+    {no:'MATH 1326',name:'Applied Calculus II',cr:3,run:33,cat:'Core Math',pre:'MATH 1325',why:'Advanced calculus required for upper-division Econometrics algorithms.',stars:'★★',alt:'None (Mandatory)'},
+    {no:'ECON 2302',name:'Principles of Microeconomics',cr:3,run:36,cat:'Econ Core',pre:'None',why:'Core economic framework mapping market pricing structures and firm choices.',stars:'★★★',alt:'None (Mandatory)'},
+    {no:'ACCT 2301',name:'Introductory Financial Accounting',cr:3,run:39,cat:'Acct Minor',pre:'None',why:'Core foundation for tracing corporate cash flows, balance sheets, and income statements.',stars:'★★★★',alt:'None (Mandatory)'},
+    {no:'OPRE 3333',name:'Quantitative Business Analysis',cr:3,run:42,cat:'Major Core',pre:'MATH 1325',why:'Mathematical matrix processing structures utilized in analytical pricing modules.',stars:'★★',alt:'None (Mandatory)'},
+    {no:'N/A',name:'Core Life & Physical Sci (Lecture)',cr:3,run:45,cat:'Univ. Core',pre:'None',why:'Fulfills the remaining natural science core requirement for graduation.',stars:'★',alt:'None (Mandatory)'},
+  ]},
+  {id:'sem3',sem:'Sem 3 — Fall 2027',courses:[
+    {no:'FIN 3320',name:'Business Finance',cr:3,run:48,cat:'Finance Core',pre:'ACCT 2301, MATH 1325',why:'THE Core Pivot. Gateway covering capital layouts and time value of money.',stars:'★★★★★',alt:'None (Mandatory)'},
+    {no:'ACCT 2302',name:'Introductory Management Accounting',cr:3,run:51,cat:'Acct Minor',pre:'ACCT 2301',why:'Necessary internal budgeting background for corporate finance and FP&A.',stars:'★★★',alt:'None (Mandatory)'},
+    {no:'OPRE 3360',name:'Managerial Methods Under Uncertainty',cr:3,run:54,cat:'Major Core',pre:'MATH 1325',why:'Probability modeling applied to asset pricing and risk estimation models.',stars:'★★★',alt:'None (Mandatory)'},
+    {no:'ITSS 3300',name:'Information Technology for Business',cr:3,run:57,cat:'Major Core',pre:'None',why:'Baseline course for corporate database mechanics and data asset tracking.',stars:'★★',alt:'None (Mandatory)'},
+    {no:'N/A',name:'Core Language, Philosophy & Culture',cr:3,run:60,cat:'Univ. Core',pre:'None',why:'General education reading track — keeps the semester quantitative load balanced.',stars:'★',alt:'None (Mandatory)'},
+  ]},
+  {id:'sem4',sem:'Sem 4 — Spring 2028',courses:[
+    {no:'FIN 4310',name:'Intermediate Financial Management',cr:3,run:63,cat:'Finance Core',pre:'FIN 3320',why:'Interview Technical Core. Covers corporate valuation, LBO adjustments, and M&A logic.',stars:'★★★★★',alt:'None (Mandatory)'},
+    {no:'FIN 3390',name:'Introduction to Financial Modeling',cr:3,run:66,cat:'Finance Core',pre:'FIN 3320, OPRE 3333',why:'Hands-on laboratory designing live, functional financial models in Excel.',stars:'★★★★★',alt:'None (Mandatory)'},
+    {no:'ACCT 3331',name:'Intermediate Financial Accounting I',cr:3,run:69,cat:'Acct Minor',pre:'ACCT 2301 & 2302',why:'Differentiates resume — proves advanced balance sheet mechanics to Wall Street.',stars:'★★★★★',alt:'None (Required for Minor)'},
+    {no:'ECON 3310',name:'Intermediate Microeconomic Theory',cr:3,run:72,cat:'Econ Core',pre:'ECON 2302, MATH 1325',why:'Advanced utility optimizations and market structural patterns.',stars:'★★★',alt:'None (Mandatory)'},
+    {no:'Free Slot',name:'Open Study / Interview Prep',cr:0,run:72,cat:'General',pre:'None',why:'Completely open — full mental capacity to focus on Wall Street superdays.',stars:'N/A',alt:'None'},
+  ]},
+  {id:'sem5',sem:'Sem 5 — Fall 2028',courses:[
+    {no:'ECON 3311',name:'Intermediate Macroeconomic Theory',cr:3,run:75,cat:'Econ Core',pre:'ECON 2301, MATH 1325',why:'Shifting asset flows and global banking dynamics. Crucial for Macro Strategy / Equity Research.',stars:'★★★★',alt:'None (Mandatory)'},
+    {no:'ACCT 3332',name:'Intermediate Financial Accounting II',cr:3,run:78,cat:'Acct Minor',pre:'ACCT 3331',why:'Evaluates complex long-term liabilities, diluted equity structures, and cash adjustments.',stars:'★★★★',alt:'None (Required for Minor)'},
+    {no:'FIN 4345',name:'Financial Information and Analysis',cr:3,run:81,cat:'Finance Elective',pre:'FIN 3320',why:'Advanced institutional data parsing, corporate screening, and accounting scrub strategies.',stars:'★★★★',alt:'FIN 4307 (PE) · FIN 3395 (Valuation) · FIN 4322 (FinTech)'},
+    {no:'OBHR 3310',name:'Organizational Behavior',cr:3,run:84,cat:'Major Core',pre:'None',why:'Covers institutional workspace management and organizational design frameworks.',stars:'★★',alt:'None (Mandatory)'},
+    {no:'BUAN 3301',name:'AI in Business',cr:3,run:87,cat:'Major Core',pre:'None',why:'Foundations of data management tools and machine learning in corporate scopes.',stars:'★★★★',alt:'None (Mandatory)'},
+  ]},
+  {id:'sem6',sem:'Sem 6 — Spring 2029',courses:[
+    {no:'ECON 4355',name:'Econometrics',cr:3,run:90,cat:'Econ Core',pre:'OPRE 3360, MATH 1326',why:'THE AI-Era Edge. High-level statistical programming to forecast financial data anomalies.',stars:'★★★★★',alt:'None (Mandatory)'},
+    {no:'FIN 4300',name:'Investment Management',cr:3,run:93,cat:'Finance Core',pre:'FIN 3320',why:'Asset pricing risk layouts, portfolio variance metrics, and Modern Portfolio Theory.',stars:'★★★★',alt:'None (Mandatory)'},
+    {no:'ACCT 4336',name:'Financial Statement Analysis',cr:3,run:96,cat:'Acct Minor',pre:'ACCT 3331',why:'Forensic accounting methods to scan corporate filings for true earnings quality.',stars:'★★★★★',alt:'None (Required for Minor)'},
+    {no:'ACCT 3341',name:'Cost Management Systems',cr:3,run:99,cat:'Acct Minor',pre:'ACCT 2302',why:'Core operating control metrics used extensively across Corporate Strategy branches.',stars:'★★★',alt:'None (Required for Minor)'},
+    {no:'ECON 4385',name:'Business & Economic Forecasting',cr:3,run:102,cat:'Econ Elective',pre:'ECON 2302, STAT 3360',why:'The Gold Standard. Time-series data science and market trend modeling.',stars:'★★★★',alt:'ECON 3312 (Money & Banking) · ECON 4360 (Intl Trade)'},
+  ]},
+  {id:'sem7',sem:'Sem 7 — Fall 2029',courses:[
+    {no:'ECON 4351',name:'Mathematical Economics',cr:3,run:105,cat:'Econ Core',pre:'MATH 1326, ECON 3310',why:'Pure calculus-based market tracking. High signal of raw analytical aptitude.',stars:'★★★',alt:'None (Mandatory)'},
+    {no:'FIN 4340',name:'Options and Futures Markets',cr:3,run:108,cat:'Finance Elective',pre:'FIN 3320',why:'Risk management mechanics and derivative asset pricing models.',stars:'★★★★★',alt:'FIN 4305 (Fixed Income) · FIN 4352 (Risk Mgmt) · FIN 4346 (Applied ML)'},
+    {no:'ACCT 3350',name:'Fundamentals of Taxation',cr:3,run:111,cat:'Acct Minor',pre:'ACCT 2301',why:'Necessary background — tax parameters drive corporate M&A structuring.',stars:'★★★',alt:'None (Required for Minor)'},
+    {no:'IMS 3310',name:'International Business',cr:3,run:114,cat:'Major Core',pre:'None',why:'Global operational channels, trade pacts, and multi-currency system exposure.',stars:'★★',alt:'None (Mandatory)'},
+    {no:'ECON 4382',name:'International Finance',cr:3,run:117,cat:'Econ Elective',pre:'ECON 2301',why:'Cross-border transaction flows and foreign exchange risk pricing frameworks.',stars:'★★★★',alt:'ECON 4310 (Managerial Econ) · ECON 4345 (Industrial Org)'},
+  ]},
+  {id:'sem8',sem:'Sem 8 — Spring 2030',courses:[
+    {no:'FIN 4395',name:'Capstone Senior Project — Finance',cr:3,run:120,cat:'Finance Core',pre:'Senior Status',why:'Final corporate case modeling workshop synthesized across all major disciplines.',stars:'★★★',alt:'BPS 4395 (Strategic Capstone)'},
+    {no:'OPRE 3310',name:'Supply Chain & Operations Mgmt.',cr:3,run:123,cat:'Major Core',pre:'OPRE 3333',why:'Managing process constraint templates across corporate ecosystems.',stars:'★★',alt:'None (Mandatory)'},
+    {no:'ECON 4301',name:'Game Theory',cr:3,run:126,cat:'Econ Elective',pre:'ECON 3310',why:'Strategic interactive decision logic used to map corporate M&A maneuvers.',stars:'★★★',alt:'ECON 4342 (Public Policies Toward Business)'},
+    {no:'N/A',name:'Core Creative Arts',cr:3,run:129,cat:'Univ. Core',pre:'None',why:'Low-stress general education arts elective — coast safely to graduation.',stars:'★',alt:'None (Mandatory)'},
+    {no:'ECON Upper Div',name:'Upper Division Econ Elective (Buffer)',cr:3,run:132,cat:'Econ Elective',pre:'Varies',why:'Credit buffer — ensures finishing over 129-credit minimum without friction.',stars:'★★',alt:'Any open upper-division ECON listing'},
+    {no:'FIN 4080',name:'Finance Internship Practicum',cr:0,run:132,cat:'Experiential',pre:'Consent',why:'Formally processes successful Junior Analyst internship for graduation credit.',stars:'★★★★★',alt:'None (Mandatory)'},
+    {no:'BA 4095',name:'Social Sector Engagement Practicum',cr:0,run:132,cat:'Experiential',pre:'None',why:'Clears mandatory 100-hour community service bar with zero credit stress.',stars:'★',alt:'None (Mandatory)'},
+  ]},
+];
+
+function catClass(cat) {
+  if (cat==='Finance Core'||cat==='Finance Elective') return 'cat-fin';
+  if (cat.includes('Acct')) return 'cat-acct';
+  if (cat.includes('Econ')||cat==='Core Math') return 'cat-econ';
+  if (cat.includes('Univ')||cat==='General'||cat==='Major Prep'||cat==='Econ Prep') return 'cat-univ';
+  if (cat==='Experiential') return 'cat-exp';
+  return 'cat-core';
+}
+
+function buildCurriculum() {
+  const fb = document.getElementById('cur-filters');
+  fb.innerHTML = `<button class="filter-btn active" onclick="filterCur('all',this)">All Semesters</button>` +
+    curriculum.map(s=>`<button class="filter-btn" onclick="filterCur('${s.id}',this)">${s.sem.split('—')[0].trim()}</button>`).join('');
+  const grid = document.getElementById('sem-grid');
+  curriculum.forEach((s,idx)=>{
+    const totalCr = s.courses.reduce((a,c)=>a+c.cr,0);
+    const runEnd  = s.courses[s.courses.length-1].run;
+    const pct     = Math.round((runEnd/132)*100);
+    const rows = s.courses.map(c=>{
+      const link  = utdLink(c.no);
+      const noHtml= link ? `<a href="${link}" target="_blank" rel="noopener">${c.no}</a>` : `<span>${c.no}</span>`;
+      return `<tr>
+        <td class="course-no">${noHtml}</td>
+        <td><span class="course-name">${c.name}</span></td>
+        <td><span class="credits-badge">${c.cr}</span></td>
+        <td><span class="cat-tag ${catClass(c.cat)}">${c.cat}</span></td>
+        <td><span class="prereq">${c.pre}</span></td>
+        <td class="stars">${c.stars}</td>
+        <td class="why">${c.why}</td>
+        <td class="alt">${c.alt}</td>
+      </tr>`;
+    }).join('');
+    grid.innerHTML += `<div class="sem-card" id="${s.id}" data-sem="${s.id}">
+      <div class="sem-header" onclick="toggleSem('${s.id}')">
+        <h3>${s.sem}</h3>
+        <div class="sem-meta">
+          <span>📚 ${totalCr} credits</span>
+          <span>🏁 ${runEnd}/132 total</span>
+          <span class="sem-toggle">▼</span>
+        </div>
+      </div>
+      <div class="sem-body">
+        <table>
+          <thead><tr><th>Course No</th><th>Course Name</th><th>Credits</th><th>Category</th><th>Prerequisites</th><th>Impact</th><th>Why Selected</th><th>Alternatives</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="credits-bar">
+          <span class="label">Progress to graduation (132 credits)</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <span class="bar-val">${runEnd}/132 (${pct}%)</span>
+        </div>
+      </div>
+    </div>`;
+  });
+}
+function toggleSem(id){ document.getElementById(id).classList.toggle('collapsed'); }
+function filterCur(id,btn){
+  document.querySelectorAll('#cur-filters .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#sem-grid .sem-card').forEach(card=>{
+    if(id==='all'||card.dataset.sem===id){ card.classList.remove('hidden'); if(id!=='all') card.classList.remove('collapsed'); }
+    else card.classList.add('hidden');
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   CLUBS — all 38 entries
+═══════════════════════════════════════════════ */
+const clubs=[
+  {sem:'Sem 1 (Fall)',cat:'Club',type:'Professional Corporate Networking',org:'Financial Leadership Association (FLA)',url:'https://orgs.utdallas.edu',time:'~2 hrs / week',impact:'Baseline campus financial anchor. Connects with older mentors and corporate recruiters early.',context:'1-hour meeting every other week. Purely passive listening to learn corporate language.'},
+  {sem:'Sem 1 (Fall)',cat:'Lab',type:'Real-World Strategy Project',org:'180 Degrees Consulting (UTD Chapter)',url:'https://180dc.org',time:'~4 hrs / week',impact:'Forces out of textbook theory early by placing on team tasks for real organizations.',context:'Quiet project work. Sitting with 2 or 3 peers in a lounge editing PowerPoint slides.'},
+  {sem:'Sem 1 (Fall)',cat:'Club',type:'Tech-Business Automation Hub',org:'AI Biz Club / Analytics Groups',url:'https://orgs.utdallas.edu',time:'~2 hrs / week',impact:'Connects financial tracking with modern data science automation toolsets.',context:'Zero homework. Just showing up to a computer lab to test out new data programs.'},
+  {sem:'Sem 1 (Fall)',cat:'Networking',type:'Faculty Relationship Building',org:'JSOM Finance & Economics Faculty',url:'https://jindal.utdallas.edu',time:'~1 hr / week',impact:'Strong faculty relationships yield deep recommendations, research, and future PPF referrals.',context:"Dropping by a professor's empty office for 15 minutes to ask a question after class."},
+  {sem:'Sem 1 (Fall)',cat:'Career Development',type:'Professional Profile Design',org:'JSOM Career Management Center',url:'https://jindal.utdallas.edu/career-management-center/',time:'~2 hrs / month',impact:'Prepares corporate marketing files before sophomore application windows open.',context:'Basic computer setups to get his professional profile looking sharp early.'},
+  {sem:'Sem 2 (Spr)',cat:'Club',type:'Professional Corporate Networking',org:'Financial Leadership Association (FLA)',url:'https://orgs.utdallas.edu',time:'~2 hrs / week',impact:'Keeps on-campus market networking active while mapping out sophomore timelines.',context:'Continued passive attendance. No extra workload, just staying visible in the finance network.'},
+  {sem:'Sem 2 (Spr)',cat:'Lab',type:'Real-World Strategy Project',org:'180 Degrees Consulting (UTD Chapter)',url:'https://180dc.org',time:'~4 hrs / week',impact:'Deepens comfort with corporate client briefs and collaborative research frameworks.',context:'Working in his small, established circle of peers to refine deck visuals.'},
+  {sem:'Sem 2 (Spr)',cat:'Lab',type:'Market Terminal Practical',org:'JSOM Trading & Markets Lab',url:'https://jindal.utdallas.edu/centers-of-excellence/trading-and-markets-lab/',time:'~2 hrs / week',impact:'Houses physical Bloomberg Terminals, Capital IQ setups, and FactSet systems.',context:'Feels like a deep strategy video game. Log in, use keyboard shortcuts, filter stocks.'},
+  {sem:'Sem 2 (Spr)',cat:'Career Development',type:'Interview Strategy Coaching',org:'JSOM Career Management Center',url:'https://jindal.utdallas.edu/career-management-center/',time:'~2 hrs / month',impact:'Provides structured interview preparation before sophomore internship recruiting begins.',context:'Polishing spoken interview scripts so he knows exactly what to say to recruiters.'},
+  {sem:'Sem 3 (Fall)',cat:'Club',type:'Elite Industry Cohort',org:'Professional Program in Finance (PPF)',url:'https://jindal.utdallas.edu/professional-program-in-finance/',time:'~3 hrs / week',impact:'Invitation-only group designed specifically to place top students onto Wall Street desks.',context:'Sitting with an exclusive group of 4 or 5 peers talking directly to corporate recruiters.'},
+  {sem:'Sem 3 (Fall)',cat:'Club',type:'Professional Corporate Networking',org:'Financial Leadership Association (FLA)',url:'https://orgs.utdallas.edu',time:'~2 hrs / week',impact:'Leverages baseline club connection to lock in sophomore-year recruiting loops.',context:'Showing up to hear companies explain what roles they are hiring for that semester.'},
+  {sem:'Sem 3 (Fall)',cat:'Lab',type:'Real-World Strategy Project',org:'180 Degrees Consulting (UTD Chapter)',url:'https://180dc.org',time:'~4 hrs / week',impact:'Maintains continuous resume footprint. Shows recruiters he is a reliable, returning asset.',context:'Quiet project work with his established peer group. No public speaking required.'},
+  {sem:'Sem 3 (Fall)',cat:'Networking',type:'Structured Outreach Loop',org:'Alumni Outreach Engineering',url:'https://alumni.utdallas.edu',time:'~3 hrs / week',impact:'Actively mining the UTD/JSOM alumni network at target local and global firms.',context:'Sending the short pre-written script to local professionals to get career advice.'},
+  {sem:'Sem 3 (Fall)',cat:'Certification',type:'Market Systems Credential',org:'Bloomberg Market Concepts (BMC)',url:'https://www.bloomberg.com/professional/product/bloomberg-market-concepts/',time:'~15 hrs total',impact:'Universally recognized badge proving comfort with professional financial databases.',context:'A self-paced video series that can be checked off during empty campus gaps.'},
+  {sem:'Sem 4 (Spr)',cat:'Club',type:'Elite Industry Cohort',org:'Professional Program in Finance (PPF)',url:'https://jindal.utdallas.edu/professional-program-in-finance/',time:'Variable',impact:'Active interview coaching and preparation for bulge-bracket corporate evaluations.',context:'The real-world destination. Live interview conversations to secure his sophomore internship.'},
+  {sem:'Sem 4 (Spr)',cat:'Club',type:'Professional Corporate Networking',org:'Financial Leadership Association (FLA)',url:'https://orgs.utdallas.edu',time:'~2 hrs / week',impact:'The ultimate face-to-face marketplace. Firms hosting interviews use these spring meetings to find last-minute candidates.',context:'Casual presence. No homework. Sitting in a lecture hall for an hour listening to employers pitch open roles.'},
+  {sem:'Sem 4 (Spr)',cat:'Lab',type:'Real-World Strategy Project',org:'180 Degrees Consulting (UTD Chapter)',url:'https://180dc.org',time:'~4 hrs / week',impact:'Establishes eligibility to run for a formal management/leadership role in the upcoming Fall.',context:'Focusing entirely on natural strengths: organizing data and designing clean presentation layouts.'},
+  {sem:'Sem 4 (Spr)',cat:'Lab',type:'Institutional Fund Prep',org:'Student-Managed Investment Fund (SMIF)',url:'https://jindal.utdallas.edu/centers-of-excellence/student-managed-investment-fund/',time:'~1 hr / week',impact:'Positions profile early for the active trading desk before junior year classes start.',context:'Sitting quietly in the back of the room watching upperclassmen present real stocks.'},
+  {sem:'Sem 4 (Spr)',cat:'Career Development',type:'Technical Interview Polish',org:'Mock Interview Loop System',url:'https://jindal.utdallas.edu/career-management-center/',time:'~2 hrs / week',impact:'Ironing out presentation flaws under pressure before walking into live corporate rounds.',context:'Practicing his story with older UTD students who have already passed the interviews.'},
+  {sem:'Sem 4 (Spr)',cat:'Career Development',type:'Strategic Backstop Mapping',org:'PPF Contingency Plan',url:'https://jindal.utdallas.edu/professional-program-in-finance/',time:'~2 hrs / week',impact:'Ensures continued professional development if initial PPF admission is delayed.',context:'A backup safety net to guarantee he stays tracked for premium job placements.'},
+  {sem:'Summer 2028',cat:'Career Development',type:'Corporate Internship Desk',org:'Sophomore Finance Internship',url:'https://jindal.utdallas.edu/career-management-center/',time:'Full Time',impact:'First meaningful, paid corporate finance experience in the real-world market.',context:'Working his first paid corporate role in the DFW metroplex to build his professional armor.'},
+  {sem:'Sem 5 (Fall)',cat:'Lab',type:'Strategic Project Direction',org:'180 Degrees Consulting (Leadership)',url:'https://180dc.org',time:'~5 hrs / week',impact:'Moving into active project management to prove ability to direct multi-functional teams.',context:'Leading a small team of younger students, dividing up tasks, and reviewing slides.'},
+  {sem:'Sem 5 (Fall)',cat:'Club',type:'Campus Group Supervision',org:'FLA Committee Leadership',url:'https://orgs.utdallas.edu',time:'~3 hrs / week',impact:'Demonstrates clear campus leadership before final junior internship loops close.',context:'Managing logistics and helping younger freshman students find their footing in the club.'},
+  {sem:'Sem 5 (Fall)',cat:'Networking',type:'Executive Advisory Matrix',org:'Executive Mentorship Programs',url:'https://jindal.utdallas.edu',time:'~1 hr / week',impact:"Leverages JSOM's senior network to secure an active corporate executive guide.",context:'A monthly private conversation with a senior local executive to get career navigation tips.'},
+  {sem:'Sem 5 (Fall)',cat:'Certification',type:'Wall Street Modeling Prep',org:'Wall Street Prep / BIWS Systems',url:'https://www.wallstreetprep.com/',time:'~4 hrs / week',impact:'Direct training that aligns perfectly with institutional valuation and interview rounds.',context:'High-quality, self-paced video modules teaching Wall Street formulas from his laptop.'},
+  {sem:'Sem 5 (Fall)',cat:'Career Development',type:'Junior Internship Sourcing',org:'Junior Recruiting Pipeline',url:'https://jindal.utdallas.edu/career-management-center/',time:'~3 hrs / week',impact:'Junior recruiting is the highest-priority cycle to land a permanent career contract.',context:'Sending out his polished portfolio to secure his peak junior-year summer desk.'},
+  {sem:'Sem 6 (Spr)',cat:'Lab',type:'Real-Money Fund Operation',org:'Student-Managed Investment Fund (Active)',url:'https://jindal.utdallas.edu/centers-of-excellence/student-managed-investment-fund/',time:'~6 hrs / week',impact:'Formally managing real university endowment money right as his core internship approaches.',context:'THIS IS A CLASS (FIN 4380). It completely replaces a standard textbook course.'},
+  {sem:'Sem 6 (Spr)',cat:'Career Development',type:'Core Institutional Placement',org:'Junior Summer Analyst Internship',url:'https://jindal.utdallas.edu/career-management-center/',time:'Full Time',impact:'The definitive real-world corporate desk placement designed to secure a six-figure job offer.',context:'The ultimate internship. Working live institutional deals to land a binding full-time offer.'},
+  {sem:'Sem 6 (Spr)',cat:'Lab',type:'Portfolio Risk Management',org:'Student-Managed Investment Fund (Active)',url:'https://jindal.utdallas.edu/centers-of-excellence/student-managed-investment-fund/',time:'~6 hrs / week',impact:'Real-world portfolio tracking and multi-variable corporate valuation defense loops.',context:'Overlaps directly with his SMIF course allocation. Maximum credit for the same hour worked.'},
+  {sem:'Sem 6 (Spr)',cat:'Networking',type:'Conversion Optimization',org:'Internship Conversion Desk',url:'https://jindal.utdallas.edu/career-management-center/',time:'~1 hr / week',impact:'Maximizes day-to-day performance output to guarantee a permanent return offer.',context:'Brief check-ins with older mentors to make sure he stands out positively during his internship.'},
+  {sem:'Summer 2029',cat:'Career Development',type:'Offer Conversion Strategy',org:'Return Offer Execution Loop',url:'https://jindal.utdallas.edu/career-management-center/',time:'Full Time',impact:'Highest-value conversion point in the roadmap. Seals his post-grad path before Senior year.',context:'Finishing his summer internship and locking in his six-figure starting salary contract.'},
+  {sem:'Sem 7 (Fall)',cat:'Lab',type:'Real-Money Fund Operation',org:'SMIF Leadership Board',url:'https://jindal.utdallas.edu/centers-of-excellence/student-managed-investment-fund/',time:'~5 hrs / week',impact:'Stepping up as a Senior Portfolio Manager or Sector Head to direct incoming junior classes.',context:'Actively managing the fund course requirements as an advanced student supervisor.'},
+  {sem:'Sem 7 (Fall)',cat:'Club',type:'Campus Governance Direction',org:'Finance Leadership Council (FLC)',url:'https://orgs.utdallas.edu',time:'~3 hrs / week',impact:'Stepping into corporate-style campus governance, managing budgets, and running events.',context:'Acting as a quiet director behind the scenes, helping run the logistics of business clubs.'},
+  {sem:'Sem 7 (Fall)',cat:'Career Development',type:'Senior Return Offer Optimization',org:'Junior Offer Management',url:'https://jindal.utdallas.edu/career-management-center/',time:'~1 hr / week',impact:'Ensures proper handling of his junior return contract or executes rapid fall-back accelerated interviewing.',context:'Formally signing his career employment contract or shifting to alternative options.'},
+  {sem:'Sem 7 (Fall)',cat:'Career Development',type:'Peer Leadership Training',org:'JSOM Finance Peer Mentoring',url:'https://jindal.utdallas.edu',time:'~2 hrs / week',impact:'Demonstrates long-term professional maturity, leadership, and organizational alignment.',context:'Helping younger freshmen double-majors learn how to set up their schedules.'},
+  {sem:'Sem 8 (Spr)',cat:'Career Development',type:'Pipeline Advisory Circles',org:'FLA / JSOM Mentorship Program',url:'https://jindal.utdallas.edu/career-management-center/',time:'~2 hrs / week',impact:'Shifting into an elder advisory role to guide younger students through the recruitment pipeline.',context:'Sitting in a quiet room giving advice to sophomores who are trying to follow his footsteps.'},
+  {sem:'Sem 8 (Spr)',cat:'Networking',type:'Thought Leadership Panels',org:'Industry Seminars & JSOM Panels',url:'https://jindal.utdallas.edu',time:'Variable',impact:'Maintaining clear on-campus institutional visibility right up until graduation day.',context:'Relaxed panel appearances where he shares his journey with incoming high school seniors.'},
+  {sem:'Sem 8 (Spr)',cat:'Networking',type:'Institutional Alignment',org:'JSOM Alumni Relations Transition',url:'https://alumni.utdallas.edu',time:'~1 hr / week',impact:'Converts university relationships into a lifelong, active professional industry network.',context:'Logging into the professional database to transition his status from student to working alumnus.'},
+];
+
+function buildClubs(){
+  const sems=[...new Set(clubs.map(c=>c.sem))];
+  document.getElementById('club-filters').innerHTML=
+    `<button class="filter-btn active" onclick="filterClubs('all',this)">All (${clubs.length})</button>`+
+    sems.map(s=>`<button class="filter-btn" onclick="filterClubs('${s}',this)">${s}</button>`).join('');
+  renderClubs('all');
+}
+function filterClubs(sem,btn){
+  document.querySelectorAll('#club-filters .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); renderClubs(sem);
+}
+function renderClubs(sem){
+  const filtered=sem==='all'?clubs:clubs.filter(c=>c.sem===sem);
+  const typeKey=cat=>cat.replace(/\s/g,'');
+  document.getElementById('clubs-grid').innerHTML=filtered.map(c=>`
+    <div class="activity-card">
+      <div class="act-header">
+        <div class="act-title">${c.type}</div>
+        <span class="act-type-badge type-${typeKey(c.cat)}">${c.cat}</span>
+      </div>
+      <div class="act-sem">${c.sem}</div>
+      <div class="act-org"><a href="${c.url}" target="_blank" rel="noopener">🔗 ${c.org}</a></div>
+      <div class="act-time">⏱ ${c.time}</div>
+      <div class="act-impact">${c.impact}</div>
+      <div class="act-context">💡 ${c.context}</div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════════════ */
+const projects=[
+  {sem:'Sem 1',type:'Digital Portfolio Infrastructure',platform:'GitHub + LinkedIn Systems',url:'https://github.com',time:'~1 hr / week',impact:'Establishes a permanent, professional open-source footprint that proves asset tracking across 4 years.'},
+  {sem:'Sem 2',type:'Forensic Accounting Audit',platform:'SEC EDGAR + Excel Modeling',url:'https://www.sec.gov/edgar',time:'~2 hrs / week',impact:'Proves ability to dissect real corporate filings (10-K) and identify accounting manipulation before sophomore recruiting.'},
+  {sem:'Summer 2027',type:'Quantitative Alpha Screening',platform:'Python Data Mining Pipeline',url:'https://finance.yahoo.com',time:'~3 hrs / week',impact:'Pushes past 99% of finance freshmen by proving ability to automate data sourcing without manual entry.'},
+  {sem:'Sem 3',type:'Macro-Economic Sector Analysis',platform:'Multi-Variable Industry Portfolio',url:'#',time:'~2 hrs / week',impact:'Directly supports PPF interviews. Proves understanding of sector structures, macro headwinds, and value-chain dynamics.'},
+  {sem:'Sem 4',type:'Intrinsic Valuation Architecture',platform:'Institutional Stock Pitch Deck',url:'#',time:'~3 hrs / week',impact:'THE Interview Superday Weapon — a live investment file to screen-share during Wall Street interviews.'},
+  {sem:'Summer 2028',type:'Natural Language Processing',platform:'AI Corporate Earnings Call Parser',url:'https://openai.com',time:'~3 hrs / week',impact:'THE Ultimate Resume Hook — demonstrates advanced LLM prompts to analyze corporate management teams faster than humans.'},
+  {sem:'Sem 5',type:'Leveraged Buyout Modeling',platform:'Wall Street Prep Master Portfolio',url:'https://www.wallstreetprep.com',time:'~4 hrs / week',impact:'Signals absolute mastery of elite financial math, preparing to pass timed modeling tests during interviews.'},
+  {sem:'Sem 6',type:'Econometric Predictive Modeling',platform:'Python Macro-Forecasting Dashboard',url:'https://fred.stlouisfed.org',time:'~3 hrs / week',impact:'Ties Economics major directly to technical stack. Proves ability to project economic trends using real data.'},
+  {sem:'Summer 2029',type:'Commercial Impact Case',platform:'Junior Internship Performance Narrative',url:'#',time:'~1 hr / week',impact:'Converts actual summer execution into a quantitative data file to secure a binding full-time contract offer.'},
+  {sem:'Sem 7',type:'Institutional Asset Management',platform:'SMIF Capital Allocation Portfolio',url:'https://jindal.utdallas.edu/centers-of-excellence/student-managed-investment-fund/',time:'~4 hrs / week',impact:'THE Crown Jewel — elite proof of managing millions of dollars of real UTD endowment funds.'},
+  {sem:'Sem 8',type:'Quantitative Archive Build',platform:'Enterprise Analytics Library',url:'#',time:'~2 hrs / week',impact:'Leaves behind a permanent campus contribution while reinforcing personal authority before graduation.'},
+];
+function buildProjects(){
+  document.getElementById('proj-grid').innerHTML=projects.map(p=>`
+    <div class="proj-card">
+      <div class="proj-sem">${p.sem}</div>
+      <div class="proj-type">${p.type}</div>
+      <div class="proj-platform"><a href="${p.url}" target="_blank" rel="noopener">🔗 ${p.platform}</a></div>
+      <div class="proj-time">⏱ ${p.time}</div>
+      <div class="proj-impact">${p.impact}</div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   COMPETITIONS
+═══════════════════════════════════════════════ */
+const competitions=[
+  {rank:1,priority:'Must Have',sem:'Sem 6-7',type:'Investment Competition',org:'Student Managed Investment Fund (SMIF) Stock Pitch',time:'Ongoing (as part of SMIF)',impact:'Highest-value finance activity at UTD. Involves managing real investment capital, conducting valuation analysis, presenting recommendations, and defending investment theses. Frequently discussed during interviews.'},
+  {rank:2,priority:'Must Have',sem:'Sem 6-7',type:'Equity Research Competition',org:'CFA Institute Research Challenge',time:'4–6 hrs/week',impact:'One of the most respected undergraduate finance competitions globally. Develops equity research, valuation, financial modeling, professional writing, and executive presentation skills.'},
+  {rank:3,priority:'Must Have',sem:'Sem 3',type:'Finance + AI Competition',org:'FinHack (UTD Finance & AI Hackathon)',time:'20–30 hrs total',impact:'Directly aligns with Finance + AI positioning strategy. Demonstrates ability to solve finance problems using analytics, automation, machine learning, and data science.'},
+  {rank:4,priority:'Recommended',sem:'Sem 6 or 7',type:'Trading & Risk Management',org:'CME Group University Trading Challenge',time:'15–25 hrs total',impact:'Provides exposure to derivatives, portfolio construction, futures markets, and risk management concepts valued by trading, treasury, and capital markets employers.'},
+  {rank:5,priority:'Recommended',sem:'Sem 2',type:'Business Case Competition',org:'JSOM Undergraduate Case Competition',time:'15–20 hrs total',impact:'Excellent early-stage development. Builds presentation skills, teamwork, executive communication, and structured problem-solving before PPF recruiting begins.'},
+  {rank:6,priority:'Optional',sem:'Sem 7',type:'International Trading Competition',org:'Rotman International Trading Competition (RITC)',time:'30–40 hrs total',impact:'Highly respected global competition focused on trading, asset management, and quantitative strategies. Valuable only if selected to represent UTD.'},
+];
+function buildCompetitions(){
+  document.getElementById('comp-grid').innerHTML=competitions.map(c=>{
+    const rClass=c.rank<=3?`rank-${c.rank}`:'rank-other';
+    const pClass=c.priority.includes('Must')?'priority-must':c.priority.includes('Rec')?'priority-rec':'priority-opt';
+    return `<div class="comp-card">
+      <div class="comp-rank-row"><div class="rank-badge ${rClass}">#${c.rank}</div><span class="${pClass}">${c.priority}</span></div>
+      <div class="comp-name">${c.org}</div>
+      <div class="comp-meta"><span>📅 ${c.sem}</span><span>⏱ ${c.time}</span><span>🏷 ${c.type}</span></div>
+      <div class="comp-impact">${c.impact}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   CAREER TRACKS
+═══════════════════════════════════════════════ */
+const tracks=[
+  {num:'1',title:'Investment Banking (IB)',comp:'$160K – $220K+ new-grad total comp',domain:'Advising corporations on M&A, hostile takeovers, and corporate restructuring. Analysts build complex transaction decks and financial models for multi-billion dollar boardroom decisions.',skill:'Flawless Corporate Accounting — instantly scan balance sheets to see how long-term debt and equity dilutes value during a buyout.',edge:'Accounting Minor + FIN 3395 Advanced Valuation → build LBO and transaction models faster than standard finance majors.',soph:'Leadership / Diversity Forums at Goldman Sachs, J.P. Morgan, Morgan Stanley, or boutique banks.',jr:'Investment Banking Summer Analyst (M&A / Industry Coverage Groups)',ft:'Investment Banking Analyst — traditional 2-year analyst program leading directly to PE or hedge fund recruitment.',life:'Ultra-High Intensity. 75–90 hour work weeks. Heavy sprint cycles driven by live, unpredictable deal deadlines.'},
+  {num:'2',title:'Quantitative Research & Trading',comp:'$150K – $300K+ (uncapped at top funds)',domain:'Developing mathematical pricing models and heavy statistical algorithms to trade massive blocks of liquid market securities in milliseconds.',skill:'Mathematical Codification — translate abstract statistical variance formulas into flawless, low-latency automated code.',edge:'ECON 4355 Econometrics + ECON 4385 Business Forecasting + Python/ML credentials → exact math-to-code translation desks look for.',soph:'Quantitative Trading Externships / Hackathons at Citadel, Jane Street, Susquehanna.',jr:'Quantitative Research / Algorithmic Trading Summer Analyst',ft:'Quantitative Analyst (Quant) or Systematic Trader — designing and maintaining live alpha-generating algorithms.',life:'High Tech Focus. Structured 50–60 hour weeks. Intellectual merit and pure code efficiency outrank traditional corporate hierarchy.'},
+  {num:'3',title:'Equity Research & Asset Management',comp:'$140K – $190K',domain:'Conducting forensic analysis on public companies to write institutional-grade reports and issue Buy/Hold/Sell recommendations for mutual funds, pension funds, and family offices.',skill:'Structured Inductive Logic — filter thousands of data points to discover why a stock is mispriced, then defend the buy/sell thesis.',edge:'Active experience on SMIF real-money trading desk + CFA Institute Research Challenge → already knows how to defend a stock pitch to a committee.',soph:'Asset Management Sophomore Analyst Shadowing at institutional fund managers or regional boutiques.',jr:'Equity Research Summer Analyst (assigned to specific industry sector: Tech, Energy, or Healthcare)',ft:'Equity Research Associate working directly under a Senior Portfolio Manager.',life:'Market Hours. Structured 60–70 hour weeks. Kicks off 6:30 AM. Highly collaborative, research-heavy environment.'},
+  {num:'4',title:'Systematic Global Macro Hedge Funds',comp:'$150K – $210K',domain:'Betting massive capital on global economic trends — trading currencies, sovereign bonds, and commodities based on central bank decisions, global inflation, and tariff adjustments.',skill:'Systems Synthesis — map how a Fed rate shift ripples through global supply lines and raw commodities.',edge:'ECON 3311 + ECON 4382 International Finance + ECON 4351 Mathematical Economics → complete economist who understands how liquidity flows across borders.',soph:'Macro Strategy Research Externships or Sophomore Global Market tracks at bulge-bracket banks.',jr:'Global Macro / Commodities Summer Trading Analyst',ft:'Global Macro Hedge Fund Analyst — synthesizing geopolitics, central bank policies, and global data into high-conviction trades.',life:'Macro Market Hours. Constant 55–65 hour weeks. Requires monitoring international news and global market openings.'},
+  {num:'5',title:'Corporate Development (In-House M&A)',comp:'$130K – $180K',domain:"Working inside the CXO suite of a Fortune 500 to deploy the firm's cash reserves — acquiring competitors, buying up intellectual property, or orchestrating joint ventures.",skill:"Strategic Game-Theory Negotiating — model a competitor's defensive moves to protect your firm's market advantage.",edge:'Game Theory (ECON 4301) + Corporate Valuation (FIN 4310) + 180 Degrees Consulting communication coaching → lethal corporate strategist.',soph:'Corporate Strategy Sophomore Intern at local DFW Fortune 500 HQs (AT&T, Toyota, McKesson, CBRE).',jr:'Corporate Development Summer Analyst',ft:'Corporate Development Analyst inside a Fortune 500 executive suite.',life:'Strategic Focus. Structured 55–65 hour weeks. Less intense than IB but more complex internal politics.'},
+  {num:'6',title:'Strategic Corporate Finance & Elite FP&A',comp:'$100K – $150K',domain:"Sitting at the command center of a corporation — managing internal capital allocation, optimizing operating budgets, managing cash flows, and maximizing profit margins.",skill:'Relational Data Mapping — parse massive internal data arrays to pinpoint exactly where an enterprise is losing operating margins.',edge:'Cost Management (ACCT 3341) + Managerial Economics + high-level SQL/Database literacy → manipulate massive corporate data lakes instantly.',soph:'Corporate Finance Sophomore Intern (exposure to corporate ledger structures and internal accounting reporting).',jr:'Finance Analyst Intern or FP&A Summer Analyst',ft:'Financial Analyst → Senior Financial Analyst → Finance Manager within 3–5 years.',life:'Corporate Structure. Standard 45–55 hour weeks. Structured advancement path with strong work-life balance.'},
+  {num:'7',title:'FinTech Product Management',comp:'$120K – $180K',domain:'Designing and launching the next generation of financial software, automated robo-advisors, algorithmic risk dashboards, and predictive AI platforms used by institutional desks.',skill:'Cross-Disciplinary Translation — explain a complex derivative pricing matrix to a software programmer, and a code constraint to a finance executive.',edge:'AI in Business (BUAN 3301) + understanding of option-pricing matrices + capital layout formulas → bridge software engineers and traditional finance managers.',soph:'FinTech Software Intern / Product Management Externship at high-growth FinTech firms (Charles Schwab, Fidelity).',jr:'FinTech Product Analyst or Associate PM Internship',ft:'Associate Product Manager (APM) or Product Analyst at a FinTech platform.',life:'Tech Culture. Structured 45–60 hour weeks with sprint cycles. Agile work environment with strong team collaboration.'},
+];
+function buildTracks(){
+  document.getElementById('track-grid').innerHTML=tracks.map(t=>`
+    <div class="track-card" id="track-${t.num}">
+      <div class="track-header" onclick="document.getElementById('track-${t.num}').classList.toggle('open')">
+        <div style="display:flex;align-items:flex-start;flex:1">
+          <span class="track-num">${t.num}</span>
+          <div>
+            <div class="track-title">${t.title}</div>
+            <div class="track-subtitle">${t.domain.substring(0,95)}…</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;margin-left:14px">
+          <div class="track-comp">💰 ${t.comp}</div>
+          <div class="track-expand-hint">Click to expand ▼</div>
+        </div>
+      </div>
+      <div class="track-body">
+        <div class="track-g2">
+          <div class="track-sec"><h4>🌐 The Domain</h4><p>${t.domain}</p></div>
+          <div class="track-sec"><h4>🎯 Primary Skill Required</h4><p>${t.skill}</p></div>
+          <div class="track-sec"><h4>⚡ Jai's Unfair Advantage</h4><p>${t.edge}</p></div>
+          <div class="track-sec"><h4>💼 Lifestyle & Culture</h4><p>${t.life}</p></div>
+          <div class="track-sec"><h4>📅 Sophomore Summer</h4><p>${t.soph}</p></div>
+          <div class="track-sec"><h4>📅 Junior Summer</h4><p>${t.jr}</p></div>
+          <div class="track-sec span2"><h4>🚀 Full-Time Target</h4><p>${t.ft}</p></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   COMPANIES — 25 per track (rows 5-29 from Excel)
+═══════════════════════════════════════════════ */
+const companies={
+  'Track 1: IB & PE':[
+    ['Goldman Sachs','Downtown Dallas, TX — Massive new 800,000 sq ft campus; runs front-office IB and private investing'],
+    ['J.P. Morgan Chase','Plano, TX — Legacy West Corporate Center; major regional transactional coverage desk'],
+    ['Houlihan Lokey','Dallas, TX (Uptown) — Global market leader in mid-market M&A and financial restructuring'],
+    ['Trive Capital','Dallas, TX (Uptown) — Elite operations-driven middle-market private equity managing over $8B'],
+    ['Trinity Hunt Partners','Dallas, TX (Uptown) — Highly active healthcare and business services private equity shop'],
+    ['Cain Brothers','Dallas, TX (Galleria) — Specialized IB boutique focused entirely on the healthcare space'],
+    ['Stephens Inc.','Dallas, TX (Uptown) — Premium Southern-regional middle-market merchant bank and investment firm'],
+    ['Raymond James & Associates','Dallas, TX (Uptown) — Major middle-market advisory firm with expanding Texas desks'],
+    ['Piper Sandler & Co.','Dallas, TX (Uptown) — Dominant public finance, financial institutions, and M&A advisory desk'],
+    ['William Blair & Company','Dallas, TX (Uptown) — Premier global boutique focused on high-growth mid-market corporate mandates'],
+    ['Lincoln International','Dallas, TX (Uptown) — Global mid-market IB advisory firm specializing in private sales'],
+    ['Jefferies Financial Group','Dallas, TX (Uptown) — Aggressive, high-performing independent global bulge-bracket tier firm'],
+    ['Evercore','Houston, TX / NYC — Elite boutique; global leader in premium M&A transaction advisory'],
+    ['Moelis & Company','Houston, TX / NYC — Elite boutique; premier firm for complex capital restructuring'],
+    ['Perella Weinberg Partners','Houston, TX / NYC — Elite corporate M&A advisory and restructurings'],
+    ['Lazard Frères & Co.','Houston, TX / NYC — Historic sovereign advisory and global M&A investment bank'],
+    ['TPG Capital (Texas Pacific Group)','Fort Worth, TX — Global HQ; one of the largest mega-cap PE funds on earth'],
+    ['Crow Holdings Capital','Dallas, TX (Old Parkland) — Major PE real estate asset management platform managing $10B+'],
+    ['Pharos Capital Group','Dallas, TX (Crescent/Uptown) — PE firm specialized in healthcare enterprise growth'],
+    ['Riverside Company','Dallas, TX (Uptown) — Highly active global PE buyer of micro-cap entities'],
+    ['Vaquero Capital','Dallas, TX (Uptown) — Specialized tech-focused IB boutique executing SaaS transaction setups'],
+    ['Crossplane Capital','Dallas, TX (Uptown) — PE boutique focused on industrial business services and logistics platforms'],
+    ['Founders Advisors','Dallas, TX (Uptown) — Middle-market boutique specializing in founder-led business recapitalizations'],
+    ['Generational Equity','DFW Area / Richardson, TX — High-volume lower-middle-market sell-side M&A factory'],
+    ['Peakstone Group','Dallas, TX / Chicago — Boutique investment bank advising family-owned middle-market entities'],
+  ],
+  'Track 2: Quant & Trading':[
+    ['Citadel / Citadel Securities','Austin & Houston, TX / Chicago & NYC — The ultimate mathematical algo-trading engine'],
+    ['Virtu Financial','Austin, TX / NYC — Global institutional algorithmic market-maker and execution network'],
+    ['Susquehanna International Group (SIG)','Bala Cynwyd, PA — Elite proprietary option trading desk recruiting heavily in quantitative Texas schools'],
+    ['Jane Street Capital','NYC / Global — The apex options, ETF, and systematic fixed-income proprietary quant trading firm'],
+    ['Jump Trading','Chicago, IL / NYC — Ultra-high frequency proprietary algo-trading firm rooted in advanced computing'],
+    ['Hudson River Trading (HRT)','NYC / Global — Automated data-science powerhouse modeling global market liquidity patterns'],
+    ['Tower Research Capital','NYC — Pioneering systematic low-latency quantitative asset pricing and trading architectures'],
+    ['Wolverine Trading','Chicago, IL / NYC — Dominant market-maker specialized in equity derivatives and structured note indices'],
+    ['Flow Traders','NYC — Global liquidity provider focused primarily on ETFs and cross-border currency blocks'],
+    ['DRW Trading','Chicago, IL / Austin, TX — Diversified proprietary trading house managing crypto, options, and fixed income'],
+    ['Five Rings Capital','NYC — Pure math-heavy quantitative proprietary strategy shop'],
+    ['Belvedere Trading','Chicago, IL — Top-tier derivative market-maker utilizing advanced technological software loops'],
+    ['Akuna Capital','Chicago, IL / Austin, TX — Fast-growing options trading firm built completely on high-velocity data pipelines'],
+    ['Optiver','Chicago, IL / Austin, TX — Global electronic market-maker leveraging tech for structural market arbitrage'],
+    ['CTC (Chicago Trading Company)','Chicago, IL — Elite options pricing desk specializing in high-volume institutional asset risk management'],
+    ['IMC Trading','Chicago, IL — Global algorithmic trading house focused on technical infrastructure and market pricing'],
+    ['Geneva Trading','Chicago, IL — Prominent proprietary energy, interest rate, and macro commodity electronic trading house'],
+    ['G-Research','London / East Coast — World-class quantitative research firm applying ML to complex financial datasets'],
+    ['TransMarket Group','Chicago, IL — Historic global proprietary trading firm focusing on quantitative fixed-income futures'],
+    ['Group One Trading','Chicago, IL — One of the largest privately-held options market-making specialists in the country'],
+    ['Crabel Capital Management','Los Angeles, CA / National — Pioneering systematic short-term futures trading hedge fund'],
+    ['Rotella Capital Management','Bellevue, WA / Texas Networks — Systematic quantitative futures and global macro algo manager'],
+    ['Two Sigma Investments','NYC — Data-driven hedge fund managing multi-billion dollar portfolios via machine learning assets'],
+    ['D.E. Shaw & Co.','NYC — Legendary multi-strategy quant house applying data models to venture, credit, and macro spaces'],
+    ['PDT Partners','NYC — Process-Driven Trading; elite quant research spinoff from Morgan Stanley\'s internal prop desk'],
+  ],
+  'Track 3: Equity Research':[
+    ['Charles Schwab','Westlake, TX — Global World HQ; tracks over $8 trillion in individual and institutional capital portfolios'],
+    ['Fidelity Investments','Westlake, TX — Sprawling corporate campus housing large equity research analyst and index creation teams'],
+    ['Westwood Holdings Group','Dallas, TX (Crescent/Uptown) — Public value-investing boutique managing institutional asset pools'],
+    ['Invesco','North Dallas, TX — Major global investment manager directing significant institutional factor and index funds'],
+    ['Maverick Capital','Dallas, TX (Uptown) — Multi-billion dollar long/short equity hedge fund founded by Lee Ainslie'],
+    ['HBK Capital Management','Dallas, TX (Uptown) — Multi-strategy hedge fund managing over $20B in institutional wealth'],
+    ['Canyon Capital Advisors','Dallas, TX (Uptown) — Prominent credit and event-driven equity manager'],
+    ['Avidity Partners','Dallas, TX (Uptown) — Elite multi-billion dollar healthcare-focused long/short equity investment manager'],
+    ['Twin Tree Management','Dallas, TX (North Dallas) — Systematic derivative-overlay and asset volatility management shop'],
+    ['Hodges Capital Management','Dallas, TX (North Dallas) — Boutique equity investment manager specializing in domestic small-cap research'],
+    ['Tolleson Wealth Management','Dallas, TX (Highland Park) — Multi-family office platform managing high-net-worth direct portfolios'],
+    ['Luther King Capital Management (LKCM)','Fort Worth, TX — Institutional equity value investor managing $25B+ AUM'],
+    ['Vanguard Group','Plano, TX — Growing regional asset management corporate data analytics and product hub'],
+    ['BlackRock','Dallas, TX (Uptown) — Major regional distribution, alternatives platform, and institutional service hub'],
+    ['Capital Group (American Funds)','San Antonio, TX Regional / National — One of the world\'s largest active value asset managers'],
+    ['T. Rowe Price','Dallas, TX Regional / Baltimore HQ — Elite long-only active fundamental equity research powerhouse'],
+    ['Wellington Management','Boston, MA / National — Private institutional asset firm managing massive sub-advised equity assets'],
+    ['PIMCO','Austin, TX / Newport Beach HQ — The undisputed king of active institutional bond and fixed income asset desks'],
+    ['Dimensional Fund Advisors (DFA)','Austin, TX — Global HQ; quantitative factor-based investment giant managing $700B+'],
+    ['Teacher Retirement System of Texas (TRS)','Austin, TX — One of the largest public pension funds on earth, executing huge direct equity builds'],
+    ['UTIMCO','Austin, TX — University of Texas/TAMU Endowment Fund; premier real-money private/public allocator'],
+    ['Barrow, Hanley, Mewhinney & Strauss','Dallas, TX (Uptown) — Legendary institutional large-cap value equity manager'],
+    ['Ares Management','Dallas, TX (Uptown) — Alternative asset titan leading global direct lending and credit sectors'],
+    ['Franklin Templeton','Dallas, TX Regional — Global asset manager directing major fixed-income and cross-border equity funds'],
+    ['Nuveen','Dallas, TX Regional — Asset management arm of TIAA; highly active across real estate, agriculture, and fixed income'],
+  ],
+  'Track 4: Global Macro':[
+    ['Point72 Asset Management','Dallas, TX (Uptown) — Rapidly expanding multi-strategy macro and fundamental pod layout'],
+    ['Millennium Management','Dallas, TX (Uptown) — Premier multi-manager platform housing sovereign rates and currency pods'],
+    ['Crestline Investors','Fort Worth, TX — Institutional macro, credit, and opportunistic strategy manager managing $15B+'],
+    ['Bridgewater Associates','Westport, CT — The largest macro hedge fund globally; uses calculus-based matrix loops'],
+    ['Balstra Capital','NYC / Austin, TX — Highly sophisticated thematic macroeconomic global trading vehicle'],
+    ['Brevan Howard','NYC / London HQ — Top-tier global hedge fund focused completely on global macro interest rates'],
+    ['Balyasny Asset Management (BAM)','Austin, TX / Chicago HQ — Multi-strategy pod engine scaling up cross-border macro sets'],
+    ['Schonfeld Strategic Advisors','NYC — Prominent multi-manager platform deploying macro rates, currencies, and systematic data models'],
+    ['Graham Capital Management','Rowayton, CT — Leading institutional systematic and discretionary global macro investment manager'],
+    ['Tudor Investment Corporation','Stamford, CT / NYC — Legendary macro trading house founded by Paul Tudor Jones'],
+    ['Caxton Associates','NYC / London — Historic macro asset manager specialized in thematic currency and bond structures'],
+    ['Moore Capital Management','NYC — Pioneering global macro investment engine trading cross-border security discrepancies'],
+    ['Hedge Fund Research (HFR)','Chicago, IL — Tracking systemic macro index flows and volatility benchmarks globally'],
+    ['Verition Fund Management','NYC — Multi-strategy institutional engine built on independent macro fixed-income trading teams'],
+    ['ExodusPoint Capital Management','NYC — Massive multi-manager platform utilizing statistical models to route macro trades'],
+    ['Marshall Wace','NYC / London — Global hedge fund utilizing sophisticated algorithmic market equity data feeds'],
+    ['Discovery Capital Management','South Norwalk, CT — Specialized global macro fund tracking emerging market debt and sovereign bonds'],
+    ['Rokos Capital Management','London / NYC — Elite discretionary macro fund focused on G7 fixed-income arbitrage shifts'],
+    ['Capula Investment Management','London / NYC — Leading European/US macro vehicle focused on interest rate volatility tracking'],
+    ['Element Capital Management','NYC — High-capacity macro fund utilizing mathematical modeling to project central bank paths'],
+    ['Haidar Capital Management','NYC — High-velocity global macro engine leveraging massive volatility positions across currencies'],
+    ['Pharo Management','NYC — Specialized global macro fund focused heavily on emerging market currency and debt vectors'],
+    ['Aisling Capital','NYC / National — Thematic market macro tracking targeting long-wave structural asset adjustments'],
+    ['Kirkoswald Asset Management','NYC — Specialized macro firm capturing structural alpha trends across emerging global zones'],
+    ['BlueCrest Capital Management','NYC / London — Massive private family trading platform deploying aggressive macro capital strategies'],
+  ],
+  'Track 5: Corp Dev (M&A)':[
+    ['AT&T Inc.','Downtown Dallas, TX — Global HQ; manages massive telecom divestitures, integrations, and spectrum auctions'],
+    ['McKesson Corporation','Irving, TX — Global HQ; Fortune 10 titan acquiring digital medical software platforms'],
+    ['CBRE Group','Dallas, TX (Uptown) — World\'s largest commercial real estate manager executing continuous boutique M&A'],
+    ['Toyota Motor North America','Plano, TX — Sprawling corporate HQ managing deep investments in future automation networks'],
+    ['Lockheed Martin','Grand Prairie / Fort Worth, TX — Aerospace giant managing large joint ventures and defensive tech buyouts'],
+    ['Energy Transfer LP','Dallas, TX (Preston Hollow) — Energy infrastructure behemoth consolidating massive pipeline assets'],
+    ['Energy Future Holdings','Dallas, TX — Historical nexus of mega-scale utility recapitalization and infrastructure deals'],
+    ['EnLink Midstream','Dallas, TX (Uptown) — Actively managing structural energy logistics acquisitions and strategic ventures'],
+    ['Tenet Healthcare Corp.','Dallas, TX (North Dallas) — Fortune 500 hospital operator executing large regional platform buyouts'],
+    ['Kimberly-Clark Corporation','Irving, TX — Global HQ; consumer product giant acquiring regional international brands'],
+    ['Fluor Corporation','Irving, TX — Global HQ; massive engineering firm acquiring construction and infrastructure platforms'],
+    ['Celanese Corporation','Irving, TX — Global HQ; chemical enterprise deploying capital to buy up specialty processing plants'],
+    ['Comerica Bank','Downtown Dallas, TX — Corporate HQ; financial institution managing strategic regional bank roll-ups'],
+    ['Builders FirstSource','Dallas, TX (North Dallas) — Industrial building supply giant executing continuous competitor acquisitions'],
+    ['Jacobs Solutions Inc.','Downtown Dallas, TX — Global HQ; technical consulting powerhouse acquiring regional design firms'],
+    ['Flowserve Corporation','Irving, TX — Global HQ; industrial machinery enterprise acquiring international valve/pump manufacturers'],
+    ['Darling Ingredients Inc.','Irving, TX — Global HQ; agtech enterprise acquiring international sustainable processing loops'],
+    ['HF Sinclair Corporation','Dallas, TX (Uptown) — Energy refiner managing continuous pipeline asset structural integrations'],
+    ['Match Group','Dallas, TX — Global HQ; consumer tech internet giant managing a global portfolio of digital platform acquisitions'],
+    ['Commercial Metals Company (CMC)','Irving, TX — Steel manufacturing giant executing strategic regional steel mill consolidations'],
+    ['Atmos Energy Corporation','Dallas, TX (North Dallas) — Natural gas distributor managing municipal utility capital pipelines'],
+    ['Pioneer Natural Resources','Irving, TX — Permian shale extraction pioneer managing large energy land asset consolidation waves'],
+    ['AMN Healthcare Services','Dallas, TX (Uptown) — Healthcare staffing leader acquiring tech-enabled scheduling applications'],
+    ['CyrusOne','Dallas, TX (Uptown) — Massive data center operator acquiring structural server assets and international real estate'],
+    ['Omni Hotels & Resorts','Downtown Dallas, TX — Hospitality giant deploying large capital outlays to absorb premium resort assets'],
+  ],
+  'Track 6: Corp Finance / FP&A':[
+    ['Texas Instruments (TI)','Dallas, TX — Global HQ; deep JSOM relationships; manages huge high-margin global semiconductor portfolios'],
+    ['American Airlines Group','Fort Worth, TX — Global HQ; elite Financial Leadership Development Program running predictive models'],
+    ['Southwest Airlines','Dallas, TX (Love Field) — Legendary derivative fuel-hedging program and internal budgeting teams'],
+    ['Capital One','Plano, TX — Massive data hub; corporate finance track requiring SQL to query massive internal consumer data lakes'],
+    ['7-Eleven Inc.','Irving, TX — Global HQ; retail logistics giant managing high-velocity inventory margin dashboards'],
+    ['BNSF Railway','Fort Worth, TX — Owned by Berkshire Hathaway; manages massive capital asset pricing structures'],
+    ['Rent-A-Center (Upbound Group)','Plano, TX — Retail asset checkout platform tracking regional cost variables'],
+    ['Santander Consumer USA','Downtown Dallas, TX — Institutional auto financing hub running complex credit metrics'],
+    ['Ryan LLC','Dallas, TX (Galleria) — Global corporate tax advisory giant tracking complex corporate cash distributions'],
+    ['ExxonMobil','Spring, TX / DFW — Energy titan managing massive capital asset spending and resource forecasting'],
+    ['CoreLogic','Irving, TX — Real estate data and financial analytics giant tracking global property risk files'],
+    ['PrimeSource Building Products','Irving, TX — National distributor tracking high-volume global component inventory overhead'],
+    ['Peterbilt Motors (PACCAR)','Denton, TX — Industrial manufacturing hub running deep industrial cost control matrices'],
+    ['Neiman Marcus Group','Downtown Dallas, TX — Luxury retail icon managing high-end margin distribution and inventory pricing loops'],
+    ['Michaels Stores','Irving, TX — Specialty retail chain tracking large-scale consumer category performance metrics'],
+    ['GameStop Corp.','Grapevine, TX — Global HQ; omni-channel retail enterprise tracking capital restructure and pivot metrics'],
+    ['Brinker International','Dallas, TX — Parent of Chili\'s; tracks regional restaurant margin performance loops'],
+    ['Sally Beauty Holdings','Denton, TX — Global beauty distributor tracking international retail inventory cost constraints'],
+    ['Cinemark Holdings','Plano, TX — Entertainment chain managing variable geographic attendance asset yield structures'],
+    ['Main Event Entertainment','Plano, TX — Family entertainment provider tracking geographic layout asset operating efficiency'],
+    ['Dr Pepper Snapple (Keurig Dr Pepper)','Frisco, TX — Co-HQ; beverage giant managing complex supply chain cost matrices'],
+    ['Mary Kay Inc.','Addison, TX — Global HQ; cosmetics giant managing global multi-currency distribution ledgers'],
+    ['Frito-Lay North America (PepsiCo)','Plano, TX — Global HQ; consumer packaged goods leader running data-driven FP&A'],
+    ['Dr. Horton, Inc.','Arlington, TX — Global HQ; largest homebuilder in America managing massive localized construction pipelines'],
+    ['Bell Flight (Textron)','Fort Worth, TX — Aerospace manufacturer running long-range research budgeting and capital metrics'],
+  ],
+  'Track 7: FinTech PM':[
+    ['London Stock Exchange Group (LSEG)','Dallas, TX — Regional Tech Hub; shapes institutional data feeds and Refinitiv terminal layouts'],
+    ['Alkami Technology','Plano, TX — HQ; cloud-based digital banking platform hiring product managers to link code and finance'],
+    ['Envestnet','Dallas, TX — Regional Financial Systems Desk; builds automated data aggregators used by thousands of wealth advisors'],
+    ['Copart','Dallas, TX — Global HQ; multi-billion dollar online vehicle remarketing engine deploying pricing algorithms'],
+    ['Charles Schwab FinTech','Westlake, TX — The digital software product development arm managing trading execution platforms'],
+    ['Apex Clearing','Dallas, TX — HQ; the digital clearinghouse backend powering modern stock-trading applications'],
+    ['Gain Capital (StoneX Group)','Bedminster, NJ / DFW — FX digital infrastructure platform processing high-volume retail trades'],
+    ['Sabre Corporation','Southlake, TX — Global HQ; transactional software network engine processing billions in flight files'],
+    ['Paycom','Grapevine, TX / Oklahoma City HQ — Cloud-based institutional transactional accounting database leader'],
+    ['RealPage','Richardson, TX — HQ; data analytics software leader optimizing institutional yield metrics for real estate'],
+    ['Caliber Home Loans','Irving, TX — Mortgage financial technology operator running automated credit data routing applications'],
+    ['Mr. Cooper Group','Dallas, TX (North Dallas) — Massive digital mortgage servicer scaling up automated pipeline infrastructure'],
+    ['Zelis Healthcare','Dallas, TX / Bedminster NJ — FinTech leader automating transaction payments between insurance firms'],
+    ['Q2 Holdings','Austin, TX — Digital banking software provider specializing in cloud enterprise tools for credit unions'],
+    ['Cardtronics (NCR)','Frisco, TX / Atlanta HQ — World\'s largest ATM network manager designing digital banking hubs'],
+    ['Broadridge Financial Solutions','Dallas, TX Regional — Global FinTech leader managing proxy voting and investor communications data'],
+    ['SS&C Technologies','Evansville, IN / DFW — Software leader providing backend portfolio tracking tools for hedge funds'],
+    ['Fiserv','Frisco, TX Regional Campus — Financial infrastructure heavyweight processing global merchant ledger systems'],
+    ['FIS (Fidelity National Information Services)','Dallas, TX Regional — Global FinTech leader routing banking ledger software lines'],
+    ['Black Knight (ICE)','Dallas, TX Regional — Premier data analytics software engine tracking mortgage secondary market loops'],
+    ['Morningstar, Inc.','Dallas, TX / Chicago HQ — Investment data platform engineering automated fund rating software tools'],
+    ['FactSet Research Systems','Dallas, TX Regional — Institutional investment analytics engine managing cloud data pipelines'],
+    ['S&P Global Market Intelligence','Dallas, TX Regional — Financial data platform engineering Capital IQ analytics interfaces'],
+    ['Moody\'s Analytics','Dallas, TX Regional — Risk management platform structuring automated corporate credit evaluation modules'],
+    ['RiskMetrics (MSCI)','NYC / Dallas Data Pipelines — Sophisticated portfolio risk-modeling engine managing value-at-risk tracking scripts'],
+  ],
+};
+
+function buildCompanies(){
+  const tabs=document.getElementById('co-track-tabs');
+  tabs.innerHTML=Object.keys(companies).map((t,i)=>
+    `<button class="co-track-btn ${i===0?'active':''}" onclick="showCoTrack('${t}',this)">${t}</button>`
+  ).join('');
+  renderCoList(Object.keys(companies)[0]);
+}
+function showCoTrack(track,btn){
+  document.querySelectorAll('.co-track-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); renderCoList(track);
+}
+function renderCoList(track){
+  const list=companies[track]||[];
+  document.getElementById('co-list').innerHTML=list.map(([name,detail],i)=>{
+    const q=encodeURIComponent(name+' company LinkedIn');
+    return `<div class="co-card">
+      <div class="co-name"><span style="color:var(--muted2);font-size:11px;margin-right:6px">${i+1}.</span><a href="https://www.linkedin.com/search/results/companies/?keywords=${q}" target="_blank" rel="noopener">${name}</a></div>
+      <div class="co-detail">${detail}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   BOOKS
+═══════════════════════════════════════════════ */
+function buildBooks(){
+  document.getElementById('books-content').innerHTML=`
+    <div class="book-section">
+      <h3>☀️ Daily Financial Intelligence (Every Morning)</h3>
+      <div class="book-item"><div class="book-title"><a href="https://www.wsj.com" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 The Wall Street Journal (WSJ)</a></div><div class="book-desc">Read "What's News" and "Money & Investing" pages daily. UTD provides free digital access to all JSOM students.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.ft.com" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 The Financial Times (FT)</a></div><div class="book-desc">Essential for an international economics major. Covers cross-border capital flows, currency volatility, and global policy shifts.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.bloomberg.com/daybreak" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 Bloomberg Daybreak Podcast / Newsletter</a></div><div class="book-desc">Highly efficient 15-minute global market summary to listen to while walking to morning classes.</div></div>
+    </div>
+    <div class="book-section">
+      <h3>📰 Weekly / Monthly Newsletters</h3>
+      <div class="book-item"><div class="book-title"><a href="https://www.economist.com" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 The Economist</a></div><div class="book-desc">Read executive summaries to capture global industrial patterns and macroeconomic developments.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.bloomberg.com/opinion/authors/ARqSMapd3dg/matthew-s-levine" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 Matt Levine's Money Stuff (Bloomberg)</a></div><div class="book-desc">Premier daily newsletter on Wall Street. Breaks down complex financial structuring, corporate law, and market weirdness with exceptional clarity.</div></div>
+      <div class="book-item"><div class="book-title">McKinsey Quarterly / Goldman Sachs Insights</div><div class="book-desc">Whitepapers tracking how corporate leadership teams deploy AI, manage process constraints, and evaluate industry growth patterns.</div></div>
+    </div>
+    <div class="book-section">
+      <h3>📚 Year 1 — Foundations (Sems 1–2)</h3>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=Psychology+of+Money+Housel" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 The Psychology of Money</a> — Morgan Housel</div><div class="book-desc">Primary Sem 1 book. Read slowly and take notes to build a foundation in investing and critical thinking.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=Intelligent+Investor+Benjamin+Graham" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 The Intelligent Investor</a> — Benjamin Graham</div><div class="book-desc">The baseline bible of true intrinsic valuation logic. Optional but highly recommended.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=How+to+Win+Friends+Dale+Carnegie" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 How to Win Friends and Influence People</a> — Dale Carnegie</div><div class="book-desc">Essential reading for high-velocity relationship loops. Sem 2.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=Richest+Man+Babylon+Clason" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 The Richest Man in Babylon</a> — George S. Clason</div><div class="book-desc">The ultimate, timeless primer on wealth conservation and compounding. Sem 2.</div></div>
+    </div>
+    <div class="book-section">
+      <h3>📚 Year 2 — Transaction Logic & Market Mechanics</h3>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=Barbarians+at+the+Gate" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 Barbarians at the Gate</a> — Bryan Burrough</div><div class="book-desc">The defining narrative on LBO mechanics and corporate M&A.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=Damn+Right+Janet+Lowe+Charlie+Munger" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 Damn Right!</a> — Janet Lowe</div><div class="book-desc">A master study on Charlie Munger's multi-disciplinary mental models.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=Rich+Dad+Poor+Dad" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 Rich Dad Poor Dad</a> — Robert Kiyosaki</div><div class="book-desc">Core framework for focusing on acquiring assets rather than liabilities.</div></div>
+    </div>
+    <div class="book-section">
+      <h3>📚 Year 3 — Data, Tech & Behavioral Wealth</h3>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=Prediction+Machines+Agrawal" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 Prediction Machines</a> — Ajay Agrawal</div><div class="book-desc">An exceptional look at the true economics of AI data.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=The+Quants+Scott+Patterson" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 The Quants</a> — Scott Patterson</div><div class="book-desc">How mathematical data engines and algorithms conquered Wall Street.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=Simple+Path+to+Wealth+Collins" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 The Simple Path to Wealth</a></div><div class="book-desc">Personal Wealth Building — foundational index fund investment philosophy.</div></div>
+      <div class="book-item"><div class="book-title"><a href="https://www.amazon.com/s?k=Common+Stocks+Uncommon+Profits+Fisher" target="_blank" style="color:var(--utd-green);text-decoration:none">🔗 Common Stocks and Uncommon Profits</a> — Philip Fisher</div><div class="book-desc">Personal Wealth Building — qualitative analysis of growth companies.</div></div>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   WEALTH
+═══════════════════════════════════════════════ */
+function buildWealth(){
+  document.getElementById('wealth-content').innerHTML=`
+    <div class="wealth-grid">
+      <div class="wealth-card"><h3>🏦 Step 1: Open Brokerage Account</h3><p>Open at Charles Schwab, Fidelity, or Vanguard. Keep checking and savings at the same institution for instant transfers and easy automation.</p></div>
+      <div class="wealth-card"><h3>💰 Step 2: Open Roth IRA</h3><p>Contribute after-tax money that grows completely tax-free. No taxes when you withdraw in retirement. The most powerful tax-advantaged account available to young earners.</p></div>
+      <div class="wealth-card"><h3>📈 Step 3: Open HYSA</h3><p>High-Yield Savings Account for your emergency fund. Keep 3–6 months of expenses here. Earns far more interest than a standard savings account.</p></div>
+      <div class="wealth-card"><h3>🏢 Step 4: Maximize 401(k) Match</h3><p>If your employer offers a 401(k) match, contribute enough to get the FULL match. This is literally free money — never leave it on the table.</p></div>
+    </div>
+    <div class="wealth-card" style="margin-bottom:16px">
+      <h3>⚙️ Automated Money Allocation — Every Dollar Earned</h3>
+      <div style="margin-top:14px">
+        <div class="alloc-row"><span class="alloc-label">💸 Spending</span><div class="alloc-track"><div class="alloc-fill" style="width:20%;background:linear-gradient(90deg,#dc2626,#ef4444)"></div></div><span class="alloc-pct">20%</span></div>
+        <div class="alloc-row"><span class="alloc-label">🛡️ Emergency (HYSA)</span><div class="alloc-track"><div class="alloc-fill" style="width:10%;background:linear-gradient(90deg,#2563eb,#3b82f6)"></div></div><span class="alloc-pct">10%</span></div>
+        <div class="alloc-row"><span class="alloc-label">📈 Investment</span><div class="alloc-track"><div class="alloc-fill" style="width:70%;background:linear-gradient(90deg,var(--utd-orange),var(--utd-orange2))"></div></div><span class="alloc-pct">70%</span></div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px">Set up automatic transfer on payday → auto-invest in S&P 500 index funds. Systems that run automatically don't require willpower to execute.</p>
+    </div>
+    <div class="wealth-card">
+      <h3>📊 Core Strategy: 100% Equities (Set & Forget)</h3>
+      <p style="margin-top:8px">Auto-invest every 2 weeks aligned with paycheck cadence. Primary vehicles: S&P 500 index funds (VOO, FXAIX, SWPPX). Use fractional shares to deploy small amounts. Let compound interest do the heavy lifting over 40+ years.</p>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   RANKINGS
+═══════════════════════════════════════════════ */
+const rankings=[
+  {dim:'Graduation Feasibility',score:9.5},
+  {dim:'Finance Depth',score:9.5},
+  {dim:'Economics Depth',score:10.0},
+  {dim:'Accounting Depth',score:9.0},
+  {dim:'AI / Data Readiness',score:9.0},
+  {dim:'Internship Readiness',score:9.5},
+  {dim:'Corporate Finance Readiness',score:10.0},
+  {dim:'Investment / Research Readiness',score:9.5},
+  {dim:'Workload Balance',score:9.5},
+  {dim:'Long-Term Career Optionality',score:9.5},
+];
+function buildRankings(){
+  const avg=(rankings.reduce((a,r)=>a+r.score,0)/rankings.length).toFixed(2);
+  document.getElementById('ranking-grid').innerHTML=
+    `<div class="rank-card" style="border-color:var(--utd-orange);background:linear-gradient(135deg,#fff8f4,#fff3ec)">
+      <div class="rank-dim">⭐ Overall Average Score</div>
+      <div class="rank-score">${avg}<span> / 10</span></div>
+      <div class="score-bar"><div class="score-fill" style="width:${avg*10}%"></div></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">Across ${rankings.length} dimensions</div>
+    </div>`+
+    rankings.map(r=>`
+    <div class="rank-card">
+      <div class="rank-dim">${r.dim}</div>
+      <div class="rank-score">${r.score}<span> / 10</span></div>
+      <div class="score-bar"><div class="score-fill" style="width:${r.score*10}%"></div></div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   READ ME
+═══════════════════════════════════════════════ */
+function buildReadMe(){
+  document.getElementById('readme-body').innerHTML=`
+    <p>In a few weeks, you are going to step onto a college campus. You've probably heard a lot of loud advice about what you're "supposed" to do. People might tell you that you need to be hyper-competitive, an aggressive talker, or a straight-A genius to build an elite career.</p>
+    <p><strong>None of that is true.</strong></p>
+    <p>The most powerful people in the modern economy aren't the loudest. They are the observers who sit back, figure out how the rules of the game work, and use technology to let capital do the heavy lifting.</p>
+    <p>You have a massive, rare combination of hidden advantages: you are systematic, you observe, you explain well — and when the need arises, you can build clean, striking slides and explain complex ideas flawlessly. Do not underestimate how rare that is. Wall Street is filled with people who can hide behind a computer screen and math out a spreadsheet, but cannot explain what they have done. Because you can quietly build the model <em>and</em> clearly explain the story behind the data, you don't just have the blueprint of a great analyst — you have the exact DNA of a future executive.</p>
+    <p>Let's demystify what your <strong>"Finance &amp; Economics with an Accounting Minor"</strong> track actually means under the hood. It's not an overwhelming mountain of textbook torture. It is a highly efficient 3-part toolkit:</p>
+    <div class="toolkit-row">
+      <div class="toolkit-card"><div class="tk-num">1</div><div class="tk-title">Economics is the Chessboard</div><div class="tk-desc">Simply learning the rules of how the world shifts. Understanding how a single interest rate decision makes billions of dollars move across the globe. A logic puzzle, not a memorization test.</div></div>
+      <div class="toolkit-card"><div class="tk-num">2</div><div class="tk-title">Accounting is your X-Ray Vision</div><div class="tk-desc">The secret language of corporate transparency. The ultimate radar system that lets you look at a massive company and see exactly where the truth is hidden within minutes.</div></div>
+      <div class="toolkit-card"><div class="tk-num">3</div><div class="tk-title">Finance is the Execution</div><div class="tk-desc">Taking the rules of the chessboard, using your X-ray vision, and building simple, predictable models to generate wealth.</div></div>
+    </div>
+    <p>You might look at the words "Double Major with a Minor" and worry that it means doubling your workload. It doesn't. A standard single BS in Finance requires 120 credit hours. But because university catalogs require a lot of random "filler" classes just to hit that number, we engineered a better way. By strategically swapping out meaningless filler and replacing it with high-signal content, your track sits at just 129 credits — then we intentionally added one extra 3-credit module to bring it to 132, making your resume absolutely bulletproof to institutional algorithms. While standard finance students take random elective fluff to fill space, you are spending the exact same amount of energy mastering the core content that actually dictates global capital flows. <strong>Maximum leverage for the exact same footprint of work.</strong></p>
+    <p>Because we have engineered your schedule so perfectly, everything you do on campus will flow together naturally. Campus competitions like UTD's <em>FinHack</em> or the <em>JSOM Case Challenges</em> aren't extra, stressful hurdles — they are just a natural byproduct of your daily homework. Because you are pre-learning SQL, Python, and advanced valuation early, by the time these challenges happen, you will already know the answers automatically.</p>
+    <p>You don't need to change your personality. You just have to treat this track like a predictable, step-by-step framework. We've designed the schedule so you never take more than 15 credits a semester. It keeps your quantitative workload perfectly balanced, leaving you plenty of open pockets of time to recharge, relax, and think.</p>
+    <div class="reademe-closing">
+      <p>Real success doesn't require you to look like a typical movie character or change who you are. It's simply about positioning. While others are wandering through college with no blueprint, you are stepping onto campus with a synchronized, pre-calculated training pipeline. The curriculum is locked, the credit load is capped, and the exact corporate desks are already targeted.</p>
+      <p>All you have to do is show up, let your systematic nature take over, and execute the framework. You have the exact mind, the visual capability, and the presentation clarity needed to run this system. Don't worry about the size of the landscape. Just take it one systematic block at a time. You're built for this. Let's go build it. 🚀</p>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   REFER ME
+═══════════════════════════════════════════════ */
+function showRsec(id,btn){
+  document.querySelectorAll('.rsec-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.rsec-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('rsec-'+id).classList.add('active');
+}
+
+function buildReferMe(){
+  /* ── Section 1: Club Progression ── */
+  const progressions=[
+    {icon:'📘',title:'The Club Progression: FLA & PPF',story:'From Quiet Observer to Campus Executive.',years:[
+      {label:'Freshman Year (Sem 1 & 2)',text:'You join the <strong>Financial Leadership Association (FLA)</strong> and <strong>AI Biz Club / Analytics Groups</strong>. You show up, sit comfortably in the audience, and absorb the language of Wall Street while listening to corporate speakers. No homework, no pressure.'},
+      {label:'Sophomore Year (Sem 3 & 4)',text:'You maintain your <strong>FLA</strong> membership but step into the elite <strong>Professional Program in Finance (PPF)</strong> cohort. Your focus narrows to sitting at small tables with 4 or 5 peers, talking directly to closed-door corporate networks.'},
+      {label:'Junior Year (Sem 5 & 6)',text:'You take the wheel. You use your slide-design and organization skills to step into <strong>FLA Committee Leadership</strong>, deciding which executive speakers to invite to campus.'},
+      {label:'Senior Year (Sem 7 & 8)',text:'You transition to the <strong>Finance Leadership Council (FLC)</strong> as an officer. You are now the "elder statesman" behind the scenes, directing the budget and running the campus business network.'},
+    ]},
+    {icon:'🔬',title:'The Lab Progression: 180 Degrees Consulting & SMIF',story:'From Slide Designer to Real-Money Portfolio Director.',years:[
+      {label:'Freshman Year (Sem 1 & 2)',text:'You join <strong>180 Degrees Consulting (UTD Chapter)</strong> in a small team of 3 or 4 friends. Your only job is data gathering and building clean, striking presentation slides. In the spring, you also spend 2 hours a week in the <strong>JSOM Trading & Markets Lab</strong> using the terminals.'},
+      {label:'Sophomore Year (Sem 3 & 4)',text:'You stay with your <strong>180 Degrees Consulting</strong> team, taking complete ownership of the financial slide layouts. In the Spring, you spend 1 hour a week as a guest shadow analyst inside the <strong>Student-Managed Investment Fund (SMIF)</strong> to learn the rules of the board.'},
+      {label:'Junior Year (Sem 5 & 6)',text:'You become a Project Leader at <strong>180 Degrees Consulting</strong>. In the Spring, you enter the <strong>Student-Managed Investment Fund (Active)</strong> — a real class (FIN 4380) that replaces a standard textbook course. You use your accounting minor to quietly check corporate balance sheets and protect real university money.'},
+      {label:'Senior Year (Sem 7 & 8)',text:'You step onto the <strong>SMIF Leadership Board</strong> as a Senior Portfolio Manager or Sector Head, sitting back and auditing the financial models built by younger underclassmen.'},
+    ]},
+    {icon:'🎯',title:'The Project Progression: GitHub + LinkedIn & Personal Portfolios',story:'Building a Bulletproof Digital Resume at Your Own Desk.',years:[
+      {label:'Freshman Year (Sem 1, 2 & Summer)',text:'You set up your <strong>GitHub + LinkedIn Infrastructure</strong> folders. At your own pace, you complete <strong>Personal Portfolio Project #1</strong> (a 5-page public company investment memo) and publish it to your GitHub Finance Portfolio.'},
+      {label:'Sophomore Year (Sem 3, 4 & Summer)',text:'You build <strong>Public Equity Valuation Project #2</strong> (using a Discounted Cash Flow model). You execute continuous <strong>GitHub Strategy Repository</strong> maintenance over breaks to attach your Python stock-screening tools to your profile.'},
+      {label:'Junior Year (Sem 5, 6 & Summer)',text:'You assemble <strong>Personal Portfolio Project #5 (Industry Deep Dive)</strong> on a sector you like (such as Semiconductors or FinTech) — your ultimate technical cheat sheet for junior-year interviews. You complete an <strong>AI-Assisted Forecasting Model</strong> over the summer break.'},
+      {label:'Senior Year (Sem 7 & 8)',text:'You write an <strong>Equity Research Publication</strong> to leave a permanent technical work sample online, and complete your final <strong>GitHub Technical Archiving</strong> before graduation day.'},
+    ]},
+    {icon:'🏆',title:'The Competition Progression: JSOM Case Competition, FinHack & CFA Research Challenge',story:'Showing Up Only When Your Coursework Already Gave You the Answers.',years:[
+      {label:'Freshman Year (Sem 2)',text:'You enter the <strong>JSOM Undergraduate Case Competition</strong>. You don\'t have to stress — you just take a project you already completed with your peers, put it on a beautiful deck, and practice presenting it under a strict 10-minute limit.'},
+      {label:'Sophomore Year (Sem 3)',text:'You participate in <strong>FinHack (UTD Finance & AI Hackathon)</strong>. Because you already know basic coding data logic, you and a couple of computer science peers quietly pitch an automated risk framework over a single weekend.'},
+      {label:'Junior & Senior Year (Sem 6 & 7)',text:'You enter the global <strong>CFA Institute Research Challenge (Prep & Finals)</strong>. This is an elite, extended team project where you and your closest fund peers write an institutional-grade investment report and deliver a live buy/sell recommendation defense to a panel of experts.'},
+    ]},
+    {icon:'💼',title:'The Career Development & Networking Progression',story:'Systematic Preparation Leading to a Six-Figure Desk.',years:[
+      {label:'Freshman Year (Sem 1 & 2)',text:'You use the <strong>JSOM Career Management Center</strong> for basic admin work — polishing your resume, fixing your LinkedIn picture, and dropping by <strong>JSOM Finance Faculty Office Hours</strong> for 15 minutes to introduce your goals.'},
+      {label:'Sophomore Year (Sem 3 & 4)',text:'You practice with a <strong>Mock Interview Loop System</strong> alongside upperclassmen mentors. You target your customized list of 25 companies, clear timed corporate modeling tests, and walk into your live <strong>Wall Street Superdays & Networking Loops</strong> to land your Sophomore Internship.'},
+      {label:'Junior Year (Sem 5 & 6)',text:'You use the <strong>Junior Recruiting Pipeline</strong> to secure your peak placement. You step into your <strong>Junior Summer Analyst Internship</strong>, use your software skills to deliver quantifiable results, and execute a <strong>Return Offer Execution Loop</strong> to secure a binding full-time contract.'},
+      {label:'Senior Year (Sem 7 & 8)',text:'With a six-figure job locked in before Senior year, you handle contract details via <strong>Junior Offer Management</strong>. Your final semesters are spent entirely in an advisory role within <strong>JSOM Finance Peer Mentoring</strong> and <strong>FLA / JSOM Mentorship Circles</strong>, running relaxed mock interviews to guide the next generation.'},
+    ]},
+  ];
+  document.getElementById('rsec-prog').innerHTML=progressions.map(p=>`
+    <div class="prog-card">
+      <div class="prog-head"><h3>${p.icon} ${p.title}</h3><div class="prog-story">The Story: ${p.story}</div></div>
+      <div>${p.years.map(y=>`<div class="prog-year"><div><span class="prog-yr-label">${y.label}</span></div><div class="prog-yr-text">${y.text}</div></div>`).join('')}</div>
+    </div>`).join('');
+
+  /* ── Section 2: Finance Dictionary ── */
+  const dict=[
+    {name:'FLA — Financial Leadership Association',stands:'Financial Leadership Association',is:'The absolute center of gravity for finance students on campus. The largest business student organization at UT Dallas — a professional hub that coordinates corporate presentation nights.',lives:'Meetings held in the main lecture halls of the Naveen Jindal School of Management (JSOM).',tools:'PowerPoint and LinkedIn. Weekly meetings where executives from top firms (Goldman Sachs, Texas Instruments, local DFW PE shops) present market strategies and discuss who they\'re hiring.'},
+    {name:'PPF — Professional Program in Finance',stands:'Professional Program in Finance',is:'An elite, invitation-only junior/sophomore cohort program designed specifically to prepare top-tier students for competitive corporate desks (Investment Banking, Private Equity, Corporate Development). Small, tight-knit group of high-achieving peers.',lives:'Specialized executive classrooms and closed-door corporate networking suites inside JSOM.',tools:'Advanced Excel Financial Modeling Templates and Structured Mock Interview Frameworks. Provides direct, exclusive access to Wall Street alumni networks, closed-door recruiting events, and intense technical interview training standard students cannot access.'},
+    {name:'SMIF — Student-Managed Investment Fund',stands:'Student-Managed Investment Fund',is:'The absolute crown jewel of the finance department. An elite, highly selective group of undergrad and grad students who actively manage a portion of the real UT Dallas university endowment fund — representing millions of dollars of actual capital.',lives:'The executive boardroom and trading labs within JSOM.',tools:'S&P Capital IQ, FactSet, and institutional portfolio tracking spreadsheets. You track real money, run forensic accounting audits on public corporate ledgers, write institutional-grade buy/sell recommendations (Investment Memos), and defend your mathematical logic to a faculty advisory board.'},
+    {name:'Bloomberg Lab — JSOM Trading & Markets Lab',stands:'Naveen Jindal School of Management Trading & Markets Lab',is:'A state-of-the-art corporate financial laboratory right on campus that replicates a real Wall Street trading floor. Rows of specialized, dual-monitor workstation computers.',lives:'Located on the second floor of the JSOM building.',tools:'Bloomberg Terminal software network — the exact data subscription system real Wall Street professionals use to pull global market data, track macroeconomic indicators, and execute trades. Used to earn the Bloomberg Market Concepts (BMC) Certification.'},
+    {name:'180 Degrees Consulting (UTD Chapter)',stands:'180 Degrees Consulting — The University of Texas at Dallas Chapter',is:"The world's largest university-based consultancy for non-profits and social enterprises. Operates like a boutique corporate consulting firm, placing students in small, collaborative project teams to solve real operational problems for actual organizations.",lives:'Collaborative team study rooms, innovation lounges, and virtual client meeting rooms across campus.',tools:'Microsoft PowerPoint (Slide Construction), Excel (Data Gathering & Visual Graphs), and Slack/Teams (Project Management). You and 3–4 peers review a client\'s organizational problems, analyze data, structure a beautiful presentation layout, and deliver the solution to the client\'s executive board.'},
+    {name:'JSOM Career Management Center (CMC)',stands:'Naveen Jindal School of Management Career Management Center',is:'The physical campus office dedicated entirely to getting business students hired — think of it as an elite, in-house corporate talent agency. Modern suite with interview rooms, resume advisors, and career coaches.',lives:'Located on the second floor of the JSOM building.',tools:'Handshake (university private job board) and Vmock (AI-powered software that scores your resume line-by-line). One-on-one with a career coach who reviews your LinkedIn profile, corrects your resume layout, and runs practice interview scripts.'},
+    {name:'SEC EDGAR — The Corporate Database',stands:'Securities and Exchange Commission Electronic Data Gathering, Analysis, and Retrieval system',is:'The massive, official United States government digital library where every public corporation (Apple, Tesla, Microsoft) is legally required to file their financial statements.',lives:'Open-access digital database at sec.gov/edgar.',tools:'Web browser and Excel. Type a company ticker to instantly pull their annual reports (10-K filings) — extract raw numbers to look at a company\'s real cash flow, revenue growth, and debt lines.'},
+    {name:'GitHub — The Tech Portfolio Platform',stands:'GitHub (An open-source cloud development platform)',is:'The world\'s largest online portfolio platform for engineers and data analysts — "Instagram for Code." Instead of posting photos, professionals publish clean spreadsheets, Python scripts, and automated models here so employers can verify their technical skills.',lives:'Web-based cloud platform at github.com — accessed directly from a laptop.',tools:'Markdown text and Git version control. Create a clean, public profile page that links to your specialized repositories. Whenever you build an Excel model or write an AI data script, save it here so recruiters can view your code logic with a single click.'},
+    {name:'JSOM Case Competition & FinHack',stands:'Internal School of Management Business Case Challenge & UTD Annual Financial/AI Hackathon',is:'High-visibility, short-burst weekend challenges held right on campus. Companies pay money to sponsor these events because they want to watch top students solve problems in real-time.',lives:'Main executive corridors and open assembly spaces of JSOM.',tools:'Excel, PowerPoint, and basic Python data frameworks. Case Competition: you and 2–3 peers are handed a real company problem, spend a couple of days building the solution onto clean slides, and present to a friendly panel of corporate judges. FinHack: create a simple automated tool (like a stock risk screener) with a couple of CS friends.'},
+    {name:'CFA Institute Research Challenge',stands:'Chartered Financial Analyst Institute Global Research Challenge',is:'The absolute "World Cup" of undergraduate equity research. A massive, prestigious global competition where teams from different universities act as real-world Wall Street research analysts, conducting forensic analysis on a specific public company.',lives:'Begins as independent lab work on campus, advances to regional and global presentation stages in front of institutional investment boards.',tools:'Capital IQ, FactSet, and institutional Excel Valuation Templates. You and your closest peers from SMIF spend weeks writing an institutional-grade 20-page investment report (Equity Research Report) and delivering a live buy/sell recommendation defense to a panel of expert Charterholders.'},
+    {name:'Wall Street Prep (WSP) / Breaking Into Wall Street (BIWS)',stands:'Premium Institutional Financial Modeling Training Platforms',is:'The exact, gold-standard technical training programs that top global investment banks (JPMorgan, Goldman Sachs, Morgan Stanley) purchase to train their incoming first-year analyst classes.',lives:'Self-paced, premium digital video networks accessed via a private account on a laptop.',tools:'Advanced Microsoft Excel Workbooks. Watch high-quality video tutorials and replicate advanced formulas to build Leveraged Buyout (LBO), Discounted Cash Flow (DCF), and 3-statement integrated corporate merger models.'},
+    {name:'JSOM Davidson Mentorship & Finance Peer Mentoring',stands:'Charles and Nancy Davidson Undergraduate Mentorship Program & JSOM Departmental Peer Advisory Network',is:'Highly structured on-campus guidance channels. Davidson matches you one-on-one with a senior executive working locally in the DFW corporate world, while Peer Mentoring transitions you into an advisory role for younger students.',lives:'Private university boardrooms, local coffee shops, and executive offices across the Dallas-Fort Worth metroplex.',tools:'Professional Email and Face-to-Face Strategic Conversations. As a Mentee, a relaxed monthly chat with a corporate VP for career navigation tips. As a Senior Mentor, you review the resumes or class choices of incoming freshman double-majors, helping them set up their path.'},
+  ];
+  document.getElementById('rsec-dict').innerHTML=`<div class="dict-grid">${dict.map((d,i)=>`
+    <div class="dict-card">
+      <div class="dict-head"><div class="dict-num-badge">${i+1}</div><div class="dict-name">${d.name}</div></div>
+      <div class="dict-body">
+        <div class="dict-field"><div class="dict-label">What it stands for</div><div class="dict-text">${d.stands}</div></div>
+        <div class="dict-field"><div class="dict-label">What it actually is</div><div class="dict-text">${d.is}</div></div>
+        <div class="dict-field"><div class="dict-label">Where it lives</div><div class="dict-text">${d.lives}</div></div>
+        <div class="dict-field"><div class="dict-label">Tools & Activities</div><div class="dict-text">${d.tools}</div></div>
+      </div>
+    </div>`).join('')}</div>`;
+
+  /* ── Section 3: Career Tracks deep descriptions ── */
+  const rtracks=[
+    {title:'Track 1: Investment Banking (IB)',world:'When massive corporations want to buy another company or raise capital by going public on the stock exchange, they hire an Investment Bank to manage the deal. This track structures multi-billion-dollar corporate mergers, acquisitions, and public offerings.',job1:[
+      {lbl:'The Daily Routine',txt:'You sit in a quiet room with a small project team, looking at the inner workings of a target corporation.'},
+      {lbl:'The Core Tasks',txt:'You pull corporate financial data, build integrated financial models to value the company, and organize those numbers into clean, visually flawless presentation layouts (the "Pitchbook").'},
+      {lbl:'How It Feels',txt:'You are the quiet data authority. Senior executives take your slide decks directly into boardrooms to negotiate massive global transactions.'},
+    ],prog:[
+      {lbl:'Years 4–6: The Associate',txt:'Your role shifts from doing the homework to directing the framework. You manage a small team of 2 or 3 junior analysts, mapping out the strategic storyline for an acquisition and reviewing their Excel files and presentation slide layouts.'},
+      {lbl:'Years 7–10+: The Vice President / Director',txt:'You step directly into the boardroom as a trusted advisor to corporate CEOs. You look at a multi-billion-dollar transaction matrix and deliver expert financial counsel, explaining complex valuation calculations in plain, clear English.'},
+    ],edge:'Standard finance majors from other schools frequently stumble because they don\'t understand the strict rules of corporate balance sheets. His Accounting Minor gives him X-ray vision to spot hidden financial risks in a target company\'s books instantly, while his visual slide-design skills make his decks the most professional ones the senior directors have to present.'},
+    {title:'Track 2: Quantitative Research & Trading',world:'This track strips away old-school financial guesswork and replaces it with pure mathematical algorithms. Quantitative firms use advanced data science, statistical modeling, and computer code to detect tiny, hyper-fast patterns in the global stock market and execute trades automatically.',job1:[
+      {lbl:'The Daily Routine',txt:'Highly systematic and data-intensive. You spend your days sitting comfortably at a multi-screen workstation, running large-scale data queries.'},
+      {lbl:'The Core Tasks',txt:'You write Python and SQL scripts to clean, sort, and process massive historical market datasets, checking for statistical anomalies and backing up data pipelines.'},
+      {lbl:'How It Feels',txt:'This is the ultimate quiet zone. You let your laptop do the heavy math lifting, analyzing the data code outputs without having to deal with public crowds or corporate sales pitches.'},
+    ],prog:[
+      {lbl:'Years 4–6: The Quantitative Researcher / Algorithmic Associate',txt:'You move from managing old data to actively writing the code that guides the firm\'s capital. You design specific predictive trading formulas, run mathematical regressions to stress-test your code against market volatility, and monitor automated trading executions.'},
+      {lbl:'Years 7–10+: The Lead Quant Portfolio Manager / Risk Director',txt:'You oversee the entire technical algorithmic trading strategy for the firm. You sit back, look at the macroeconomic chessboard, and manage the digital systems that automatically deploy millions of dollars of trading capital across global markets.'},
+    ],edge:"Pure programmers don't understand economic variables, and basic finance guys can't write code. His rare hybrid Finance + Economics Major allows him to conceptualize why markets are moving, while his Python and data analytics skills allow him to code automated solutions instantly."},
+    {title:'Track 3: Equity Research & Asset Management',world:'Asset Management firms act as professional detectives for public stock markets. They take pools of institutional capital and mutual funds and conduct deep, forensic research on public companies to issue official "Buy, Sell, or Hold" recommendations to maximize wealth.',job1:[
+      {lbl:'The Day-to-Day Routine',txt:'You are a specialized research sleuth assigned to watch a single specific sector (like Semiconductors or FinTech).'},
+      {lbl:'The Core Tasks',txt:'You read SEC filings, tear apart corporate balance sheets, track product sales data, and build dynamic valuation models to calculate exactly what a company\'s stock should be worth.'},
+      {lbl:'How It Feels',txt:'Independent and deeply intellectual. You sit at your desk, track corporate patterns like a chess player, and organize your conclusions into written research briefs and clean charts.'},
+    ],prog:[
+      {lbl:'Years 4–6: The Senior Research Associate',txt:"Wall Street fund managers call you directly to get your opinion on corporate shifts. You take complete ownership of your sector, publishing comprehensive industry deep-dives and updating valuation parameters in real-time."},
+      {lbl:'Years 7–10+: The Lead Analyst / Asset Portfolio Manager',txt:'You are given full control over an active, multi-million-dollar fund portfolio. You spend your days listening to corporate earnings calls, identifying macro-economic trends before the rest of the market, and deciding precisely where to allocate capital.'},
+    ],edge:"Most equity analysts only look at lagging financial numbers. Because he builds independent Python scraping tools, he can automate his data extraction to track real-time supply chain data faster than competitors, while his Accounting Minor ensures he catches corporate ledger manipulation before the rest of the market notices."},
+    {title:'Track 4: Systematic Global Macro Hedge Funds',world:'Hedge funds are the elite, rapid-response vehicles of the financial world. Global Macro funds specifically look at the macro chessboard — interest rates, central bank policies, inflation, and global trade shifts — to make massive, highly strategic bets across currencies, commodities, and stock indexes.',job1:[
+      {lbl:'The Daily Routine',txt:'Fast-paced but highly structured. You monitor real-time global economic data feeds and track macroeconomic metrics.'},
+      {lbl:'The Core Tasks',txt:'You pull macroeconomic data sets (central bank interest rate histories, consumer pricing metrics), construct tracking models, and build visual dashboards to highlight global market vulnerabilities.'},
+      {lbl:'How It Feels',txt:'Fascinating and analytical. You spend your day observing how a single interest rate decision in Europe triggers a multi-million dollar shift across global asset classes.'},
+    ],prog:[
+      {lbl:'Years 4–6: The Macro Strategist / Execution Analyst',txt:"You take charge of real-time scenario modeling. You build multi-variable forecasting models to project how central bank decisions will impact currency pairs, and write the definitive technical briefs used by the fund's top traders."},
+      {lbl:'Years 7–10+: The Global Macro Portfolio Manager',txt:"You sit at the absolute peak of market strategy. You run an active pod within the hedge fund, utilizing advanced econometric indicators to execute high-stakes capital shifts across global markets based on your quiet observation of macroeconomic cycles."},
+    ],edge:"Global Macro funds require intense economics mastery combined with quantitative execution. His Economics Major gives him a natural comfort with econometric forecasting, which — when coupled with his financial modeling skills — allows him to build the precise multi-variable risk dashboards macro funds look for."},
+    {title:'Track 5: Corporate Development (In-House M&A)',world:'Instead of working for a bank, this team works directly inside a major operating corporation (like Amazon, Tesla, or local DFW healthcare giants). This elite internal strategy group plans the long-term expansion of the company by buying up smaller competitor firms, managing joint ventures, and executing corporate acquisitions.',job1:[
+      {lbl:'The Daily Routine',txt:'Highly strategic, operating within a calm corporate headquarters with an excellent, stable work-life balance.'},
+      {lbl:'The Core Tasks',txt:'You review the operational metrics of competitor companies, build pro-forma merger and acquisition models, and design the precise, high-stakes presentation decks used during executive board meetings.'},
+      {lbl:'How It Feels',txt:'You get a front-row seat to corporate governance, watching how a massive company is steered from the top.'},
+    ],prog:[
+      {lbl:'Years 4–6: The Corporate Development Manager',txt:"You take active charge of deal negotiation pipelines. You direct the forensic accounting due diligence on target companies, coordinate with legal and tech teams, and write the final investment memos for the executive board."},
+      {lbl:'Years 7–10+: The Director of Corporate Development / Head of M&A',txt:'You sit directly alongside the CEO and CFO, dictating the long-term strategic growth blueprint of the global enterprise and running the execution of multi-million dollar corporate acquisitions.'},
+    ],edge:"Corporate Development demands a flawless understanding of internal balance sheets and corporate structures. His Accounting Minor ensures he understands ledger systems and asset valuations better than traditional finance candidates, while his presentation clarity makes him the go-to analyst to prepare slides for the C-suite."},
+    {title:'Track 6: Strategic Corporate Finance & Elite FP&A',world:"This track acts as the central processing unit for a corporation's internal capital. Financial Planning & Analysis (FP&A) groups budget the entire company's money, calculate profit margins for new products, and optimize capital allocation across global business units to ensure maximum operational efficiency.",job1:[
+      {lbl:'The Daily Routine',txt:'Highly predictable, organized, and deeply tied to clear company frameworks and homework-style milestones.'},
+      {lbl:'The Core Tasks',txt:"You pull operational data from internal corporate databases, track actual business unit spending against the annual budget, and design automated Excel forecasting dashboards to track product performance."},
+      {lbl:'How It Feels',txt:'Relaxed and clear. You have a highly consistent schedule with zero market surprise shocks, giving you plenty of time to recharge and plan your tasks.'},
+    ],prog:[
+      {lbl:'Years 4–6: The Strategic FP&A Manager',txt:"You step into corporate resource management. You control the budget allocations for entire corporate departments, analyze pricing strategies for global product rollouts, and lead small teams of data analysts."},
+      {lbl:'Years 7–10+: The Director of Finance / Chief Financial Officer (CFO)',txt:"You are the primary financial pilot of the company. You control the master corporate ledger, plan global capital investments, and stand up at quarterly performance reviews to present the company's financial story to Wall Street investors."},
+    ],edge:"Corporate FP&A departments are drowning in messy, disjointed data sheets. Because he uses SQL data management skills, he can write clean scripts to pull corporate numbers automatically, cutting down reporting cycles from days to minutes while standard analysts are still copy-pasting manually."},
+    {title:'Track 7: FinTech Product Management',world:"This track sits at the cutting-edge intersection of technology and capital. FinTech Product Management builds the digital asset managers, algorithmic wealth platforms, and automated banking tools (like robo-advisors or mobile trade clearings) that allow software to optimize wealth distribution seamlessly.",job1:[
+      {lbl:'The Daily Routine',txt:'Product-focused and highly analytical, working within modern software environments.'},
+      {lbl:'The Core Tasks',txt:'You act as the bilingual bridge between software engineers and business executives, translating complex financial logic into precise data blueprints and code specifications so developers can build them into software features.'},
+      {lbl:'How It Feels',txt:'Creative and data-driven. You spend your days testing new digital tools, reviewing product logic, and formatting user dashboard architectures.'},
+    ],prog:[
+      {lbl:'Years 4–6: The Senior Product Manager',txt:"You own entire core pillars of the software application. You run technical development sprints, map out how the platform processes live transactions, and use your presentation skills to pitch product updates to company leadership."},
+      {lbl:'Years 7–10+: The VP of Product / Chief Product Officer (CPO)',txt:"You control the entire digital infrastructure strategy for the tech enterprise. You manage multi-million dollar software engineering budgets, decide which algorithmic tools to build next, and present product performance charts directly to venture capital investors."},
+    ],edge:"Software coders don't understand finance models, and traditional finance majors can't write code. His Finance + Economics + Python toolkit gives him an immense edge. He can talk to the engineering squad and the corporate board in the exact same afternoon, serving as the ultimate translator for digital financial applications."},
+  ];
+  document.getElementById('rsec-tracks').innerHTML=`<div class="rtrack-grid">${rtracks.map((t,i)=>`
+    <div class="rtrack-card" id="rtrack-${i}">
+      <div class="rtrack-head" onclick="document.getElementById('rtrack-${i}').classList.toggle('open')">
+        <span class="rtrack-title">${t.title}</span>
+        <span class="rtrack-hint">Click to expand ▼</span>
+      </div>
+      <div class="rtrack-body">
+        <div class="rtrack-sec"><h4>🌐 What This Track Does in the World</h4><p>${t.world}</p></div>
+        <div class="rtrack-sec"><h4>🏗️ The 1st-Year Job Description</h4>
+          <ul class="rtrack-ul">${t.job1.map(j=>`<li><strong>${j.lbl}:</strong> ${j.txt}</li>`).join('')}</ul>
+        </div>
+        <div class="rtrack-sec"><h4>📈 5-to-10 Year Career Progression</h4>
+          <ul class="rtrack-ul">${t.prog.map(p=>`<li><strong>${p.lbl}:</strong> ${p.txt}</li>`).join('')}</ul>
+        </div>
+        <div class="rtrack-sec"><h4>⚡ Why Jai's Specific Toolkit Dominates This Track</h4><p>${t.edge}</p></div>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   SUMMER 2026
+═══════════════════════════════════════════════ */
+function buildSummer(){
+  document.getElementById('summer-body').innerHTML=`
+    <div class="summer-intro">🎯 A curated pre-campus course lineup analyzed and scored for maximum impact. Two of four are "keep," one needs a swap, and one can go. Then split the summer into two relaxed sprints.</div>
+    <div class="summer-grid">
+      <div class="summer-card">
+        <div class="summer-top"><div class="summer-num">1</div><div class="summer-info"><div class="summer-title">Financial Markets</div><div class="summer-source">Yale via Coursera · Prof. Robert Shiller</div><span class="verdict-keep">✅ Keep — Must Watch</span></div></div>
+        <div class="summer-why">Taught by a Nobel Prize winner. Not a dry math class — a sweeping high-level narrative about the history of banking, insurance, and the stock market. Builds an immediate "executive vocabulary" that will make you sound like an upperclassman during your very first semester networking events.</div>
+      </div>
+      <div class="summer-card">
+        <div class="summer-top"><div class="summer-num">2</div><div class="summer-info"><div class="summer-title">Introduction to Corporate Finance</div><div class="summer-source">Columbia via edX</div><span class="verdict-keep">✅ Keep — Primary Practical Lab</span></div></div>
+        <div class="summer-why">Uses real Excel spreadsheets to teach basic NPV (Net Present Value), Time Value of Money, and bond pricing. Mirrors the exact material you will face in your sophomore finance core. Treat this as a live, hands-on workshop.</div>
+      </div>
+      <div class="summer-card">
+        <div class="summer-top"><div class="summer-num">3</div><div class="summer-info"><div class="summer-title">Introduction to Financial Accounting</div><div class="summer-source">Wharton via Coursera</div><span class="verdict-keep">✅ Keep — Ultimate Strategic Buffer</span></div></div>
+        <div class="summer-why">Freshman Fall accounting (ACCT 2301) at UT Dallas can be a massive "weed-out" shock for incoming students. Pre-learning the logic of debits, credits, income statements, and balance sheets at Wharton ensures you walk into your first semester with an automatic unfair advantage, protecting your GPA &gt; 3.8 right out of the gate.</div>
+      </div>
+      <div class="summer-card">
+        <div class="summer-top"><div class="summer-num">4</div><div class="summer-info"><div class="summer-title">Mind Over Money</div><div class="summer-source">Stanford via Coursera</div><span class="verdict-drop">⚠️ Drop or Swap</span></div></div>
+        <div class="summer-why">While fascinating, this behavioral psychology course is largely theoretical and overlaps significantly with Module 2 of Robert Shiller's Yale course (which deeply covers Behavioral Finance and Market Anomalies). To protect your summer from bloat, this can be safely removed.</div>
+      </div>
+    </div>
+    <div class="replacement-box">
+      <h3>🛠 The Recommended Replacement: The Missing Core Skill</h3>
+      <p>If you drop the Stanford course to keep your summer light, replace it with a foundational, hands-on programming micro-course: <strong>"Excel Skills for Business"</strong> or a basic <strong>"SQL for Data Science"</strong> module (Coursera). His master blueprint calls for him to tackle the Google Data Analytics Certification during Freshman Fall. If he spends just 10–15 hours over the summer learning basic spreadsheet modeling and raw data sorting, he will eliminate the technical learning curve for his entire freshman year — transforming him from a passive video-watcher into an active builder.</p>
+    </div>
+    <div class="section-title" style="margin-bottom:6px">⏳ The Zero-Stress Summer Execution Strategy</div>
+    <div class="section-sub">Do not try to take all of these at once. Divide the summer into two relaxed, highly focused sprints.</div>
+    <div class="sprint-row">
+      <div class="sprint-card">
+        <h3>Sprint 1 — The "Big Picture" Conceptual Phase (Weeks 1–4)</h3>
+        <div class="sprint-lbl">Courses</div>
+        <p>Yale's Financial Markets + Wharton's Financial Accounting</p>
+        <div class="sprint-lbl">Weekly Routine</div>
+        <p>3–4 hours a week total. Watch the Yale videos while eating breakfast or relaxing. It is purely about absorbing ideas, understanding financial history, and learning how a balance sheet works. Zero pressure.</p>
+      </div>
+      <div class="sprint-card">
+        <h3>Sprint 2 — The Practical Technical Phase (Weeks 5–8)</h3>
+        <div class="sprint-lbl">Courses</div>
+        <p>Columbia's Corporate Finance + Introductory Excel/SQL Module</p>
+        <div class="sprint-lbl">Weekly Routine</div>
+        <p>4–5 hours a week total. This phase requires opening up a laptop, building basic calculation loops, and practicing math application inside spreadsheets. Hands-on and active.</p>
+      </div>
+    </div>`;
+}
+
+/* ── INIT ────────────────────────────────────── */
+buildReadMe();
+buildReferMe();
+buildSummer();
+buildCurriculum();
+buildClubs();
+buildProjects();
+buildCompetitions();
+buildTracks();
+buildCompanies();
+buildBooks();
+buildWealth();
+buildRankings();
+</script>
+</body>
+</html>
